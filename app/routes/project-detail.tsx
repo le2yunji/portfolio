@@ -52,75 +52,83 @@ export function ProjectDetailContent({ project }: { project: Project }) {
           >
             <span aria-hidden="true">←</span> 모든 프로젝트
           </Link>
-          <div className="grid gap-10 lg:grid-cols-[1.25fr_0.75fr] lg:items-end lg:gap-20">
+          <div className="grid gap-14 border-b border-black/15 pb-16 sm:pb-20 lg:grid-cols-[1.3fr_0.7fr] lg:gap-24">
             <div>
               <p className="mb-5 font-mono text-[11px] tracking-[0.18em] text-[#2563eb]">
                 {String(currentIndex + 1).padStart(2, "0")} / {project.focus}
               </p>
-              <h1 className="break-keep text-[clamp(3.5rem,8vw,7rem)] font-semibold leading-[0.95] tracking-[-0.065em]">
+              <h1 className="max-w-[760px] break-keep text-[clamp(3.25rem,7vw,6rem)] font-semibold leading-none tracking-[-0.06em]">
                 {project.title}
               </h1>
-            </div>
-            <div>
-              <p className="text-[17px] leading-8 tracking-[-0.02em] text-black/55 sm:text-lg">
+              <p className="mt-8 max-w-[620px] text-[17px] leading-8 tracking-[-0.02em] text-black/55 sm:text-lg">
                 {project.description}
               </p>
               <nav
                 aria-label="프로젝트 외부 링크"
-                className="mt-8 flex flex-wrap gap-3"
+                className="mt-8 flex flex-wrap gap-x-7 gap-y-4"
               >
                 <a
                   aria-label="서비스 방문하기"
-                  className="group inline-flex items-center gap-2 rounded-full bg-[#171816] px-5 py-3 text-xs font-semibold text-white transition-transform hover:-translate-y-0.5"
+                  className="group inline-flex items-center gap-2 border-b border-black/30 pb-1 text-sm font-semibold transition-colors hover:border-[#2563eb] hover:text-[#2563eb]"
                   href={project.links.website}
                   rel="noreferrer"
                   target="_blank"
                 >
-                  서비스 방문하기
+                  서비스 보기
                   <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                 </a>
                 <a
                   aria-label="GitHub에서 코드 보기"
-                  className="group inline-flex items-center gap-2 rounded-full bg-black/[0.06] px-5 py-3 text-xs font-semibold transition-colors hover:bg-black/10"
+                  className="group inline-flex items-center gap-2 border-b border-black/30 pb-1 text-sm font-semibold transition-colors hover:border-[#2563eb] hover:text-[#2563eb]"
                   href={project.links.github}
                   rel="noreferrer"
                   target="_blank"
                 >
-                  GitHub
+                  GitHub 코드
                   <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                 </a>
               </nav>
             </div>
+            <dl className="grid content-start gap-8 lg:pt-9">
+              <div>
+                <dt className="text-xs font-medium text-black/40">역할</dt>
+                <dd className="mt-2 text-[17px] font-semibold leading-7 tracking-[-0.02em] sm:text-lg">
+                  {project.role}
+                </dd>
+              </div>
+              <div>
+                <dt className="text-xs font-medium text-black/40">프로젝트 유형</dt>
+                <dd className="mt-2 text-[17px] font-semibold leading-7 tracking-[-0.02em] sm:text-lg">
+                  {project.type}
+                </dd>
+              </div>
+              <div>
+                <dt className="text-xs font-medium text-black/40">사용 기술</dt>
+                <dd className="mt-3">
+                  <ul
+                    aria-label={`${project.title} 사용 기술`}
+                    className="m-0 flex list-none flex-wrap gap-x-4 gap-y-2 p-0"
+                  >
+                    {project.technologies.map((technology) => (
+                      <li
+                        className="flex items-center gap-2 text-sm font-semibold leading-6"
+                        key={technology}
+                      >
+                        <span
+                          aria-hidden="true"
+                          className="h-1 w-1 rounded-full bg-[#2563eb]"
+                        />
+                        {technology}
+                      </li>
+                    ))}
+                  </ul>
+                </dd>
+              </div>
+            </dl>
           </div>
-          <dl className="mt-16 grid gap-x-10 gap-y-9 sm:mt-20 sm:grid-cols-[0.8fr_0.8fr_1.4fr]">
-            <div>
-              <dt className="mb-3 font-mono text-[11px] tracking-[0.16em] text-black/40">
-                ROLE
-              </dt>
-              <dd className="m-0 text-[17px] font-semibold leading-7 tracking-[-0.02em] sm:text-lg">
-                {project.role}
-              </dd>
-            </div>
-            <div>
-              <dt className="mb-3 font-mono text-[11px] tracking-[0.16em] text-black/40">
-                TYPE
-              </dt>
-              <dd className="m-0 text-[17px] font-semibold leading-7 tracking-[-0.02em] sm:text-lg">
-                {project.type}
-              </dd>
-            </div>
-            <div>
-              <dt className="mb-3 font-mono text-[11px] tracking-[0.16em] text-black/40">
-                TECH
-              </dt>
-              <dd className="m-0 text-[17px] font-semibold leading-7 tracking-[-0.02em] sm:text-lg">
-                {project.technologies.join(" · ")}
-              </dd>
-            </div>
-          </dl>
         </section>
 
-        <section className="mx-auto max-w-[1240px] px-5 sm:px-8">
+        <section className="mx-auto max-w-[1240px] px-5 pt-8 sm:px-8 sm:pt-10">
           <ProjectVisual
             alt={project.image.alt}
             large
