@@ -1,9 +1,10 @@
 :root {
-  --color-background: #f2f0e9;
-  --color-surface: #e8e5dc;
-  --color-text: #171712;
-  --color-muted: #646158;
-  --color-border: #b8b4aa;
+  --color-background: #ffffff;
+  --color-surface: #f4f6fa;
+  --color-text: #111318;
+  --color-muted: #646a75;
+  --color-border: #d9dce2;
+  --color-accent: #2864e8;
   --space-page: clamp(1.25rem, 4vw, 4rem);
   --space-section: clamp(5rem, 12vw, 10rem);
   --content-width: 80rem;
@@ -27,6 +28,14 @@ body {
   margin: 0;
   min-width: 20rem;
   background: var(--color-background);
+  overflow-x: hidden;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+
+img {
+  display: block;
+  max-width: 100%;
 }
 
 a {

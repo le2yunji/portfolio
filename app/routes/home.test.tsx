@@ -28,5 +28,16 @@ describe("Home", () => {
     expect(
       screen.getByRole("link", { name: "GlobalNomad 프로젝트 보기" }),
     ).toHaveAttribute("href", "/projects/global-nomad");
+
+    expect(
+      screen.getByRole("heading", { level: 2, name: "기술을 고르는 기준" }),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole("heading", { level: 2, name: "함께 만든 경험" }),
+    ).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "GitHub" })).toHaveAttribute(
+      "href",
+      "https://github.com/le2yunji",
+    );
   });
 });

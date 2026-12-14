@@ -1,0 +1,31 @@
+.footer {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  gap: 2rem;
+  width: min(100%, var(--content-width));
+  margin-inline: auto;
+  padding: 2rem var(--space-page);
+  align-items: center;
+  border-top: 0.0625rem solid var(--color-border);
+}
+
+.footer p,
+.footer small {
+  margin: 0;
+}
+
+.footer a {
+  font-weight: 700;
+  text-underline-offset: 0.25rem;
+}
+
+.footer small {
+  color: var(--color-muted);
+}
+
+@media (max-width: 40rem) {
+  .footer {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+}
