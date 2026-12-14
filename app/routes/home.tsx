@@ -116,13 +116,15 @@ export default function Home() {
                           ))}
                         </ul>
                       </div>
-                      <Link
-                        aria-label={`${project.title} 케이스 스터디`}
+                      <a
+                        aria-label={`${project.title} 서비스 방문하기`}
                         className="mt-8 flex w-fit items-center gap-2 border-b border-black pb-1 text-xs font-semibold"
-                        to={`/projects/${project.slug}/`}
+                        href={project.links.website}
+                        rel="noreferrer"
+                        target="_blank"
                       >
-                        케이스 스터디 <ArrowUpRight />
-                      </Link>
+                        서비스 방문하기 <ArrowUpRight />
+                      </a>
                     </div>
                     <Link
                       aria-label={`${project.title} 프로젝트 보기`}
@@ -164,7 +166,7 @@ export default function Home() {
               <p className="mb-5 text-xs font-semibold uppercase tracking-[0.13em] text-black/40">
                 Education &amp; Training
               </p>
-              <article className="grid gap-4 border-t border-black/15 py-8 sm:grid-cols-[190px_1fr] sm:py-9">
+              <article className="grid gap-4 border-t border-black/15 py-8 sm:grid-cols-[190px_1fr] sm:items-baseline sm:py-9">
                 <p className="font-mono text-[11px] leading-5 text-black/45">
                   2021. 03 — 2026. 08
                 </p>
@@ -175,7 +177,7 @@ export default function Home() {
                   </div>
                 </div>
               </article>
-              <article className="grid gap-4 border-t border-black/15 py-8 sm:grid-cols-[190px_1fr] sm:py-9">
+              <article className="grid gap-4 border-t border-black/15 py-8 sm:grid-cols-[190px_1fr] sm:items-baseline sm:py-9">
                 <p className="font-mono text-[11px] leading-5 text-black/45">
                   2025. 07. 24 — 2026. 01. 22
                 </p>

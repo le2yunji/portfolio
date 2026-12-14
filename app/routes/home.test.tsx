@@ -30,6 +30,16 @@ describe("Home", () => {
     ).toHaveAttribute("href", "/projects/global-nomad/");
 
     expect(
+      screen.getByRole("link", { name: "소품지도 서비스 방문하기" }),
+    ).toHaveAttribute("href", "https://sopum-map-frontend.vercel.app");
+    expect(
+      screen.getByRole("link", { name: "나는야 말하는 감자 서비스 방문하기" }),
+    ).toHaveAttribute("href", "https://iamtalkingpotato.vercel.app");
+    expect(
+      screen.getByRole("link", { name: "GlobalNomad 서비스 방문하기" }),
+    ).toHaveAttribute("href", "https://global-nomad-two.vercel.app");
+
+    expect(
       screen.getByRole("heading", { level: 2, name: "교육" }),
     ).toBeInTheDocument();
     expect(screen.getByText("숭실대학교")).toBeInTheDocument();
