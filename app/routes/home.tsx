@@ -84,11 +84,14 @@ export default function Home() {
               </p>
             </header>
 
-            <ol aria-labelledby="projects-title" className="m-0 list-none p-0">
+            <ol
+              aria-labelledby="projects-title"
+              className="m-0 grid list-none gap-x-10 p-0 lg:grid-cols-2"
+            >
               {projects.map((project, index) => (
                 <li key={project.slug}>
-                  <article className="group grid gap-8 border-t border-black/15 py-10 lg:grid-cols-[0.8fr_1.5fr] lg:gap-16 lg:py-14">
-                    <div className="flex flex-col justify-between">
+                  <article className="group flex h-full flex-col border-t border-black/15 py-10 lg:py-12">
+                    <div className="flex flex-col lg:min-h-[310px]">
                       <div>
                         <div className="mb-7 flex items-center justify-between text-[11px] font-medium text-black/45">
                           <span>
@@ -118,7 +121,7 @@ export default function Home() {
                       </div>
                       <Link
                         aria-label={`${project.title} 케이스 스터디`}
-                        className="mt-8 flex w-fit items-center gap-2 border-b border-black pb-1 text-xs font-semibold"
+                        className="mt-8 flex w-fit items-center gap-2 border-b border-black pb-1 text-xs font-semibold lg:mt-auto"
                         to={`/projects/${project.slug}/`}
                       >
                         케이스 스터디 <ArrowUpRight />
@@ -126,7 +129,7 @@ export default function Home() {
                     </div>
                     <Link
                       aria-label={`${project.title} 프로젝트 보기`}
-                      className="transition-transform duration-500 group-hover:-translate-y-1"
+                      className="mt-8 block transition-transform duration-500 group-hover:-translate-y-1"
                       to={`/projects/${project.slug}/`}
                     >
                       <ProjectVisual alt={project.image.alt} src={project.image.src} />
