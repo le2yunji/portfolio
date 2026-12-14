@@ -48,15 +48,16 @@ export function ProjectDetailContent({ project }: { project: Project }) {
         </nav>
 
         <header className={styles.hero}>
-          <div>
-            <p className={styles.focus}>{project.focus}</p>
-            <h1>{project.title}</h1>
-            <p className={styles.summary}>{project.description}</p>
-          </div>
+          <p className={styles.focus}>{project.focus}</p>
+          <h1>{project.title}</h1>
+          <p className={styles.summary}>{project.description}</p>
+        </header>
+
+        <div className={styles.heroVisualWrap}>
           <figure className={styles.heroVisual}>
             <img src={project.image.src} alt={project.image.alt} />
           </figure>
-        </header>
+        </div>
 
         <section className={styles.overview} aria-label="프로젝트 개요">
           <dl>
@@ -84,17 +85,17 @@ export function ProjectDetailContent({ project }: { project: Project }) {
         </section>
 
         <section className={styles.storySection} aria-labelledby="problem-title">
-          <p className={styles.sectionIndex}>01 / BACKGROUND</p>
+          <p className={styles.sectionIndex}>01 / CHALLENGE</p>
           <div>
             <h2 id="problem-title">문제</h2>
             <p className={styles.lead}>{project.problem}</p>
           </div>
         </section>
 
-        <section className={styles.storySection} aria-labelledby="contribution-title">
-          <p className={styles.sectionIndex}>02 / CONTRIBUTION</p>
+        <section className={styles.storySection} aria-labelledby="process-title">
+          <p className={styles.sectionIndex}>02 / APPROACH</p>
           <div>
-            <h2 id="contribution-title">기여</h2>
+            <h2 id="process-title">해결 과정</h2>
             <ol className={styles.contributionList}>
               {project.contributions.map((contribution, index) => (
                 <li key={contribution}>
@@ -103,13 +104,6 @@ export function ProjectDetailContent({ project }: { project: Project }) {
                 </li>
               ))}
             </ol>
-          </div>
-        </section>
-
-        <section className={styles.storySection} aria-labelledby="process-title">
-          <p className={styles.sectionIndex}>03 / PROCESS</p>
-          <div>
-            <h2 id="process-title">해결 과정</h2>
             <div className={styles.challengeList}>
               {project.challenges.map((challenge, index) => (
                 <article key={challenge.title}>
@@ -135,27 +129,20 @@ export function ProjectDetailContent({ project }: { project: Project }) {
           </div>
         </section>
 
-        <section className={styles.storySection} aria-labelledby="result-title">
-          <p className={styles.sectionIndex}>04 / RESULT</p>
+        <section className={styles.storySection} aria-labelledby="outcome-title">
+          <p className={styles.sectionIndex}>03 / OUTCOME</p>
           <div>
-            <h2 id="result-title">결과와 검증</h2>
+            <h2 id="outcome-title">결과와 회고</h2>
             <ul className={styles.resultList}>
               {project.results.map((result) => (
                 <li key={result}>{result}</li>
               ))}
             </ul>
+            <p className={styles.retrospective}>{project.retrospective}</p>
           </div>
         </section>
 
-        <section className={styles.storySection} aria-labelledby="retrospective-title">
-          <p className={styles.sectionIndex}>05 / RETROSPECTIVE</p>
-          <div>
-            <h2 id="retrospective-title">회고</h2>
-            <p className={styles.lead}>{project.retrospective}</p>
-          </div>
-        </section>
-
-        <Link className={styles.nextProject} to={`/projects/${nextProject.slug}`}>
+        <Link className={styles.nextProject} to={`/projects/${nextProject.slug}/`}>
           <span>다음 프로젝트</span>
           <strong>{nextProject.title} ↗</strong>
         </Link>

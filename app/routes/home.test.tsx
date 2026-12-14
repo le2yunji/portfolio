@@ -21,23 +21,33 @@ describe("Home", () => {
 
     expect(
       screen.getByRole("link", { name: "소품지도 프로젝트 보기" }),
-    ).toHaveAttribute("href", "/projects/sopum-map");
+    ).toHaveAttribute("href", "/projects/sopum-map/");
     expect(
       screen.getByRole("link", { name: "대감다이어리 프로젝트 보기" }),
-    ).toHaveAttribute("href", "/projects/deagamdiary");
+    ).toHaveAttribute("href", "/projects/deagamdiary/");
     expect(
       screen.getByRole("link", { name: "GlobalNomad 프로젝트 보기" }),
-    ).toHaveAttribute("href", "/projects/global-nomad");
+    ).toHaveAttribute("href", "/projects/global-nomad/");
 
     expect(
-      screen.getByRole("heading", { level: 2, name: "기술을 고르는 기준" }),
+      screen.getByRole("heading", { level: 2, name: "교육" }),
     ).toBeInTheDocument();
+    expect(screen.getByText("숭실대학교")).toBeInTheDocument();
+    expect(screen.getByText("코드잇 스프린트")).toBeInTheDocument();
     expect(
-      screen.getByRole("heading", { level: 2, name: "함께 만든 경험" }),
+      screen.getByRole("heading", { level: 2, name: "연락" }),
     ).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "교육" })).toHaveAttribute(
+      "href",
+      "/#education",
+    );
     expect(screen.getByRole("link", { name: "GitHub" })).toHaveAttribute(
       "href",
       "https://github.com/le2yunji",
     );
+
+    expect(
+      screen.queryByRole("heading", { level: 2, name: "기술을 고르는 기준" }),
+    ).not.toBeInTheDocument();
   });
 });

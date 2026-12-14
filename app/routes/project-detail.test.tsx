@@ -21,16 +21,10 @@ describe("ProjectDetailContent", () => {
       screen.getByRole("heading", { level: 2, name: "문제" }),
     ).toBeInTheDocument();
     expect(
-      screen.getByRole("heading", { level: 2, name: "기여" }),
-    ).toBeInTheDocument();
-    expect(
       screen.getByRole("heading", { level: 2, name: "해결 과정" }),
     ).toBeInTheDocument();
     expect(
-      screen.getByRole("heading", { level: 2, name: "결과와 검증" }),
-    ).toBeInTheDocument();
-    expect(
-      screen.getByRole("heading", { level: 2, name: "회고" }),
+      screen.getByRole("heading", { level: 2, name: "결과와 회고" }),
     ).toBeInTheDocument();
     expect(screen.getByRole("link", { name: "GitHub에서 코드 보기" })).toHaveAttribute(
       "href",

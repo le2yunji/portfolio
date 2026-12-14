@@ -40,8 +40,7 @@ export default function Home() {
         </h1>
         <div className={styles.heroBottom}>
           <p className={styles.introduction}>
-            프론트엔드부터 API, 테스트, 배포까지
-            <br />
+            안녕하세요, 이윤지입니다. 프론트엔드부터 API, 테스트, 배포까지
             제품의 전체 흐름을 이해하고 구현합니다.
           </p>
           <a className={styles.primaryLink} href="#projects">
@@ -59,7 +58,9 @@ export default function Home() {
           <p>SELECTED WORK — 01</p>
           <h2 id="projects-title">프로젝트</h2>
           <p className={styles.sectionDescription}>
-            기능 목록보다 어떤 문제를 발견했고, 왜 그렇게 해결했는지를 담았습니다.
+            문제를 정의하고
+            <br />
+            제품으로 해결한 기록
           </p>
         </header>
 
@@ -68,13 +69,16 @@ export default function Home() {
             <li key={project.slug} className={styles.projectItem}>
               <Link
                 className={styles.projectLink}
-                to={`/projects/${project.slug}`}
+                to={`/projects/${project.slug}/`}
                 aria-label={`${project.title} 프로젝트 보기`}
               >
                 <div className={styles.projectCopy}>
-                  <p className={styles.projectIndex}>
-                    {String(index + 1).padStart(2, "0")} / {project.focus}
-                  </p>
+                  <div className={styles.projectMeta}>
+                    <p className={styles.projectIndex}>
+                      {String(index + 1).padStart(2, "0")} / {project.focus}
+                    </p>
+                    <p>{project.type}</p>
+                  </div>
                   <h3>{project.title}</h3>
                   <p>{project.summary}</p>
                   <ul aria-label={`${project.title} 기술`}>
@@ -82,7 +86,7 @@ export default function Home() {
                       <li key={technology}>{technology}</li>
                     ))}
                   </ul>
-                  <span className={styles.readMore}>프로젝트 보기 ↗</span>
+                  <span className={styles.readMore}>케이스 스터디 ↗</span>
                 </div>
                 <figure className={styles.projectVisual}>
                   <img src={project.image.src} alt={project.image.alt} loading="lazy" />
@@ -93,54 +97,37 @@ export default function Home() {
         </ol>
       </section>
 
-      <section className={styles.skills} aria-labelledby="skills-title">
+      <section
+        className={styles.education}
+        id="education"
+        aria-labelledby="education-title"
+      >
         <header className={styles.sectionHeader}>
-          <p>HOW I WORK — 02</p>
-          <h2 id="skills-title">기술을 고르는 기준</h2>
-        </header>
-        <div className={styles.principleGrid}>
-          <article>
-            <span>01</span>
-            <h3>사용자 흐름부터 봅니다</h3>
-            <p>화면 하나보다 사용자가 시작해서 목적을 이루는 전체 경로를 먼저 정리합니다.</p>
-          </article>
-          <article>
-            <span>02</span>
-            <h3>경계를 명확히 만듭니다</h3>
-            <p>컴포넌트, API, 데이터가 맡을 일을 나눠 변경하기 쉬운 구조를 만듭니다.</p>
-          </article>
-          <article>
-            <span>03</span>
-            <h3>검증 가능한 결과를 남깁니다</h3>
-            <p>테스트와 배포 환경에서 다시 확인할 수 있을 때 기능이 완성됐다고 봅니다.</p>
-          </article>
-        </div>
-      </section>
-
-      <section className={styles.experience} id="experience" aria-labelledby="experience-title">
-        <header className={styles.sectionHeader}>
-          <p>EXPERIENCE — 03</p>
-          <h2 id="experience-title">함께 만든 경험</h2>
-        </header>
-        <div className={styles.experienceBody}>
-          <p>코드잇 스프린트 프론트엔드 과정</p>
-          <p>
-            역할을 나누는 데서 끝나지 않고 공통 UI와 데이터 규칙을 맞추며,
-            PR 리뷰로 서로의 변경을 제품 하나로 연결했습니다.
+          <p>EDUCATION — 02</p>
+          <h2 id="education-title">교육</h2>
+          <p className={styles.sectionDescription}>
+            기술과 미디어의 경계를 탐구하며
+            <br />
+            개발자로서의 기반을 쌓았습니다.
           </p>
+        </header>
+        <div className={styles.educationList}>
+          <p className={styles.educationLabel}>EDUCATION &amp; TRAINING</p>
+          <article>
+            <p>2021. 03 — 2026. 08</p>
+            <div>
+              <h3>숭실대학교</h3>
+              <p>글로벌미디어학부</p>
+            </div>
+          </article>
+          <article>
+            <p>2025. 07. 24 — 2026. 01. 22</p>
+            <div>
+              <h3>코드잇 스프린트</h3>
+              <p>프론트엔드 엔지니어 수료</p>
+            </div>
+          </article>
         </div>
-      </section>
-
-      <section className={styles.about} id="about" aria-labelledby="about-title">
-        <p>ABOUT — 04</p>
-        <h2 id="about-title">
-          낯선 문제를 작은 단위로 나누고,
-          <br />
-          끝까지 동작하는 제품으로 만듭니다.
-        </h2>
-        <a aria-label="GitHub 프로필 보기" href="https://github.com/le2yunji" rel="noreferrer" target="_blank">
-          GitHub ↗
-        </a>
       </section>
       </main>
       <SiteFooter />

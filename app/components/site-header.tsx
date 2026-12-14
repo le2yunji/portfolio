@@ -11,7 +11,7 @@ export function SiteHeader() {
       </Link>
       <nav aria-label="주요 메뉴">
         <a href="/#projects">프로젝트</a>
-        <a href="/#experience">경험</a>
+        <a href="/#education">교육</a>
         <a href="/#about">소개</a>
       </nav>
     </header>

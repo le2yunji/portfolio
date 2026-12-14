@@ -1,5 +1,6 @@
 .header {
-  position: relative;
+  position: fixed;
+  inset: 0 0 auto;
   z-index: 10;
   display: flex;
   width: min(100%, var(--content-width));
@@ -9,7 +10,8 @@
   align-items: center;
   justify-content: space-between;
   border-bottom: 0.0625rem solid var(--color-border);
-  background: var(--color-background);
+  background: color-mix(in srgb, var(--color-background) 90%, transparent);
+  backdrop-filter: blur(1.25rem);
 }
 
 .brand {
