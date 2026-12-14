@@ -57,7 +57,7 @@ export function ProjectDetailContent({ project }: { project: Project }) {
               <p className="mb-5 font-mono text-[11px] tracking-[0.18em] text-[#2563eb]">
                 {String(currentIndex + 1).padStart(2, "0")} / {project.focus}
               </p>
-              <h1 className="max-w-[760px] break-keep text-[clamp(3.25rem,7vw,6rem)] font-semibold leading-none tracking-[-0.06em]">
+              <h1 className="max-w-[760px] break-keep text-[clamp(3.25rem,7vw,90px)] font-semibold leading-none tracking-[-0.06em]">
                 {project.title}
               </h1>
               <p className="mt-8 max-w-[620px] text-[17px] leading-8 tracking-[-0.02em] text-black/55 sm:text-lg">
@@ -147,8 +147,8 @@ export function ProjectDetailContent({ project }: { project: Project }) {
                   className="border-b border-black/15 py-16 sm:py-24"
                   key={challenge.title}
                 >
-                  <header className="grid gap-6 lg:grid-cols-[0.55fr_1.45fr] lg:gap-14">
-                    <p className="font-mono text-[11px] tracking-[0.15em] text-black/40">
+                  <header>
+                    <p className="mb-6 font-mono text-[11px] tracking-[0.15em] text-black/40">
                       {String(index + 1).padStart(2, "0")} / 문제 · 해결
                     </p>
                     <h2
@@ -184,9 +184,9 @@ export function ProjectDetailContent({ project }: { project: Project }) {
 
           <section
             aria-labelledby="outcome-title"
-            className="grid gap-8 py-16 sm:py-24 lg:grid-cols-[0.55fr_1.45fr] lg:gap-14"
+            className="py-16 sm:py-24"
           >
-            <p className="font-mono text-[11px] tracking-[0.15em] text-black/40">
+            <p className="mb-6 font-mono text-[11px] tracking-[0.15em] text-black/40">
               {String(project.challenges.length + 1).padStart(2, "0")} / OUTCOME
             </p>
             <div>
