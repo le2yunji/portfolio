@@ -148,8 +148,8 @@ export function ProjectDetailContent({ project }: { project: Project }) {
                   key={challenge.title}
                 >
                   <header>
-                    <p className="mb-6 font-mono text-[11px] tracking-[0.15em] text-black/40">
-                      {String(index + 1).padStart(2, "0")} / 문제 · 해결
+                    <p className="mb-6 font-mono text-[13px] font-medium tracking-[0.12em] text-black/40">
+                      {String(index + 1).padStart(2, "0")}
                     </p>
                     <h2
                       className="max-w-3xl text-3xl font-semibold tracking-[-0.04em] sm:text-[40px]"
@@ -186,8 +186,8 @@ export function ProjectDetailContent({ project }: { project: Project }) {
             aria-labelledby="outcome-title"
             className="py-16 sm:py-24"
           >
-            <p className="mb-6 font-mono text-[11px] tracking-[0.15em] text-black/40">
-              {String(project.challenges.length + 1).padStart(2, "0")} / OUTCOME
+            <p className="mb-6 font-mono text-[13px] font-medium tracking-[0.12em] text-black/40">
+              {String(project.challenges.length + 1).padStart(2, "0")}
             </p>
             <div>
               <h2
