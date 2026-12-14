@@ -64,57 +64,54 @@ export function ProjectDetailContent({ project }: { project: Project }) {
                 {project.description}
               </p>
             </div>
-          </div>
-          <div className="mt-14 border-y border-black/15 sm:mt-20">
-            <dl className="grid sm:grid-cols-2 lg:grid-cols-[0.8fr_0.8fr_1.4fr]">
-              <div className="border-b border-black/10 py-6 sm:border-r sm:px-6 lg:border-b-0 lg:pl-0">
-                <dt className="mb-3 font-mono text-[10px] tracking-[0.15em] text-black/35">
-                  ROLE
-                </dt>
-                <dd className="m-0 text-sm font-semibold leading-6">{project.role}</dd>
-              </div>
-              <div className="border-b border-black/10 py-6 sm:px-6 lg:border-r lg:border-b-0">
-                <dt className="mb-3 font-mono text-[10px] tracking-[0.15em] text-black/35">
-                  TYPE
-                </dt>
-                <dd className="m-0 text-sm font-semibold leading-6">{project.type}</dd>
-              </div>
-              <div className="py-6 sm:col-span-2 lg:col-span-1 lg:px-6">
-                <dt className="mb-3 font-mono text-[10px] tracking-[0.15em] text-black/35">
-                  TECH
-                </dt>
-                <dd className="m-0 text-sm font-semibold leading-6">
-                  {project.technologies.join(" · ")}
-                </dd>
-              </div>
-            </dl>
-
             <nav
               aria-label="프로젝트 외부 링크"
-              className="grid border-t border-black/15 text-xs font-semibold sm:grid-cols-2"
+              className="flex flex-wrap gap-3 lg:justify-end"
             >
               <a
                 aria-label="서비스 방문하기"
-                className="group flex items-center justify-between py-4 transition-colors hover:text-[#2563eb] sm:border-r sm:border-black/15 sm:px-6 sm:pl-0"
+                className="group inline-flex items-center gap-2 rounded-full bg-[#171816] px-5 py-3 text-xs font-semibold text-white transition-transform hover:-translate-y-0.5"
                 href={project.links.website}
                 rel="noreferrer"
                 target="_blank"
               >
                 서비스 방문하기
-                <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-1 group-hover:-translate-y-1" />
+                <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
               </a>
               <a
                 aria-label="GitHub에서 코드 보기"
-                className="group flex items-center justify-between border-t border-black/10 py-4 transition-colors hover:text-[#2563eb] sm:border-t-0 sm:px-6"
+                className="group inline-flex items-center gap-2 rounded-full bg-black/[0.06] px-5 py-3 text-xs font-semibold transition-colors hover:bg-black/10"
                 href={project.links.github}
                 rel="noreferrer"
                 target="_blank"
               >
-                GitHub에서 코드 보기
-                <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-1 group-hover:-translate-y-1" />
+                GitHub
+                <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
               </a>
             </nav>
           </div>
+          <dl className="mt-14 grid gap-x-10 gap-y-8 sm:mt-20 sm:grid-cols-[0.8fr_0.8fr_1.4fr]">
+            <div>
+              <dt className="mb-3 font-mono text-[10px] tracking-[0.15em] text-black/35">
+                ROLE
+              </dt>
+              <dd className="m-0 text-sm font-semibold leading-6">{project.role}</dd>
+            </div>
+            <div>
+              <dt className="mb-3 font-mono text-[10px] tracking-[0.15em] text-black/35">
+                TYPE
+              </dt>
+              <dd className="m-0 text-sm font-semibold leading-6">{project.type}</dd>
+            </div>
+            <div>
+              <dt className="mb-3 font-mono text-[10px] tracking-[0.15em] text-black/35">
+                TECH
+              </dt>
+              <dd className="m-0 text-sm font-semibold leading-6">
+                {project.technologies.join(" · ")}
+              </dd>
+            </div>
+          </dl>
         </section>
 
         <section className="mx-auto max-w-[1240px] px-3 sm:px-6">
