@@ -4,15 +4,19 @@
 
 ## 현재 상태
 
-기초 세팅이 완료된 상태입니다.
+홈과 프로젝트 상세 3개의 공개 검토용 구현이 완료된 상태입니다.
 
 - React Router + Vite + TypeScript
 - 런타임 서버 없는 정적 프리렌더링
-- CSS Modules + CSS 변수
+- Tailwind CSS 4
 - 프로젝트별 타입 안전 데이터
 - Vitest + Testing Library
 - ESLint, 타입 검사, 프로덕션 빌드 통합
 - Vercel 정적 배포 설정
+
+미리보기: [Vercel Preview](https://portfolio-jn1qs1r4c-yunjis-projects-4ed4c307.vercel.app)
+
+현재 미리보기에는 Vercel 로그인 보호가 적용되어 있습니다.
 
 ## 시작하기
 

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <rect width="1200" height="630" fill="#ffffff"/>
+  <circle cx="80" cy="74" r="25" fill="#111318"/>
+  <text x="80" y="80" fill="#ffffff" font-family="Arial, sans-serif" font-size="17" font-weight="700" text-anchor="middle">YJ</text>
+  <text x="120" y="80" fill="#111318" font-family="Arial, sans-serif" font-size="20" font-weight="700" letter-spacing="2">YUNJI LEE</text>
+  <circle cx="80" cy="180" r="6" fill="#2864e8"/>
+  <text x="102" y="187" fill="#111318" font-family="Arial, sans-serif" font-size="22">FRONTEND DEVELOPER</text>
+  <text x="74" y="315" fill="#111318" font-family="Arial, sans-serif" font-size="75" font-weight="700" letter-spacing="-4">문제를 제품으로,</text>
+  <text x="74" y="405" fill="#2864e8" font-family="Arial, sans-serif" font-size="75" font-weight="700" letter-spacing="-4">배포까지 완성합니다.</text>
+  <line x1="74" y1="505" x2="1126" y2="505" stroke="#d9dce2"/>
+  <text x="74" y="556" fill="#646a75" font-family="Arial, sans-serif" font-size="22">프론트엔드 · API · 테스트 · 배포</text>
+</svg>

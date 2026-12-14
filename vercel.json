@@ -4,6 +4,18 @@
   "outputDirectory": "build/client",
   "rewrites": [
     {
+      "source": "/projects/sopum-map",
+      "destination": "/projects/sopum-map/index.html"
+    },
+    {
+      "source": "/projects/deagamdiary",
+      "destination": "/projects/deagamdiary/index.html"
+    },
+    {
+      "source": "/projects/global-nomad",
+      "destination": "/projects/global-nomad/index.html"
+    },
+    {
       "source": "/(.*)",
       "destination": "/__spa-fallback.html"
     }

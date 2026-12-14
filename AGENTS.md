@@ -4,7 +4,7 @@
 
 - React 19, TypeScript, Vite 8
 - React Router Framework Mode with static prerendering
-- CSS Modules and CSS custom properties
+- Tailwind CSS 4
 - Vitest and Testing Library
 - pnpm
 
@@ -20,10 +20,10 @@
 ## Conventions
 
 - Use named exports for reusable components and helpers.
-- Colocate component tests and CSS Modules with their components.
+- Prefer Tailwind utility classes and keep shared base styles in `app/app.css`.
 - Store project content under `app/content/projects/` using the shared project type.
 - Use semantic HTML before ARIA and preserve a logical heading order.
-- Use CSS variables from the design tokens instead of repeating raw colors and spacing.
+- Reuse the spacing, color, and typography values established by the Figma implementation.
 - Add behavior with a failing test first.
 
 ## Boundaries

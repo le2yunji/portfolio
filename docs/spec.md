@@ -8,7 +8,7 @@
 
 - React 19, TypeScript, Vite 8
 - React Router Framework Mode, 런타임 서버 없는 정적 프리렌더링
-- CSS Modules와 CSS 사용자 정의 속성
+- Tailwind CSS 4와 공통 기본 스타일
 - Vitest와 Testing Library
 - Vercel 정적 배포와 Vercel Web Analytics
 
@@ -29,10 +29,9 @@ app/                  React Router 애플리케이션
 app/components/       재사용 UI 컴포넌트
 app/content/projects/ 프로젝트별 상세 데이터
 app/routes/           홈, 프로젝트 상세, 404 라우트
-app/styles/           전역 스타일과 디자인 토큰
 docs/                 제품 및 기술 명세
 tasks/                구현 계획과 체크리스트
-public/               정적 이미지, 이력서, 공유 이미지
+public/               정적 이미지와 공유 이미지
 ```
 
 ## Code Style
@@ -83,11 +82,11 @@ export function ProjectCard({ title, summary }: ProjectCardProps) {
 
 ## Scope
 
-- 1차 범위: 홈, 프로젝트 상세 3개, PDF 이력서, 이메일 및 GitHub 링크, 정적 검색 메타데이터, 공유 이미지, 익명 페이지 방문 분석.
+- 1차 범위: 홈, 프로젝트 상세 3개, GitHub 링크, 정적 검색 메타데이터, 공유 이미지, 익명 페이지 방문 분석.
 - 나중 할 일: 블로그, 다크 모드.
 - 제외: 영문판, 콘텐츠 관리 화면, 내부 문의 양식, 로그인, 데이터베이스, 과도한 화면 전환 효과.
 
 ## Open Questions
 
-- 실제 이메일 주소와 PDF 이력서는 공개 직전에 제공한다.
-- 프로젝트별 최종 이미지와 영상은 콘텐츠 구현 단계에서 확정한다.
+- 이메일 주소와 PDF 이력서는 제공 전까지 화면에 노출하지 않는다.
+- 프로젝트 영상은 검증된 자료가 준비될 때 별도 추가한다.
