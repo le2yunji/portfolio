@@ -152,7 +152,7 @@ export function ProjectDetailContent({ project }: { project: Project }) {
                       {String(index + 1).padStart(2, "0")} / 문제 · 해결
                     </p>
                     <h2
-                      className="max-w-3xl text-3xl font-semibold tracking-[-0.04em] sm:text-5xl"
+                      className="max-w-3xl text-3xl font-semibold tracking-[-0.04em] sm:text-[40px]"
                       id={challengeTitleId}
                     >
                       {challenge.title}
