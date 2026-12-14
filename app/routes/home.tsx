@@ -133,7 +133,7 @@ export default function Home() {
                     <Link
                       aria-label={`${project.title} 프로젝트 보기`}
                       className="transition-transform duration-500 group-hover:-translate-y-1"
-                      to={`/projects/${project.slug}/`}
+                      to={`/projects/${project.slug}`}
                     >
                       <ProjectVisual
                         alt={project.image.alt}
