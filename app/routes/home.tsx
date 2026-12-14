@@ -88,55 +88,71 @@ export default function Home() {
               aria-labelledby="projects-title"
               className="m-0 grid list-none gap-x-10 p-0 lg:grid-cols-2"
             >
-              {projects.map((project, index) => (
-                <li key={project.slug}>
-                  <article className="group flex h-full flex-col border-t border-black/15 py-10 lg:py-12">
-                    <div className="flex flex-col lg:min-h-[310px]">
-                      <div>
-                        <div className="mb-7 flex items-center justify-between text-[11px] font-medium text-black/45">
-                          <span>
-                            {String(index + 1).padStart(2, "0")} / {project.focus}
-                          </span>
-                          <span>{project.type}</span>
+              {projects.map((project, index) => {
+                const isFeatured = index === 0;
+
+                return (
+                  <li className={isFeatured ? "lg:col-span-2" : ""} key={project.slug}>
+                    <article
+                      className={
+                        isFeatured
+                          ? "group grid gap-8 border-t border-black/15 py-10 lg:grid-cols-[0.8fr_1.5fr] lg:gap-16 lg:py-14"
+                          : "group flex h-full flex-col border-t border-black/15 py-10 lg:py-12"
+                      }
+                    >
+                      <div
+                        className={
+                          isFeatured
+                            ? "flex flex-col justify-between"
+                            : "flex flex-col lg:min-h-[310px]"
+                        }
+                      >
+                        <div>
+                          <div className="mb-7 flex items-center justify-between text-[11px] font-medium text-black/45">
+                            <span>
+                              {String(index + 1).padStart(2, "0")} / {project.focus}
+                            </span>
+                            <span>{project.type}</span>
+                          </div>
+                          <h3 className="mb-4 text-3xl font-semibold tracking-[-0.04em]">
+                            {project.title}
+                          </h3>
+                          <p className="max-w-sm text-[15px] leading-7 text-black/55">
+                            {project.summary}
+                          </p>
+                          <ul
+                            aria-label={`${project.title} 기술`}
+                            className="mt-6 flex list-none flex-wrap gap-2 p-0"
+                          >
+                            {project.technologies.slice(0, 4).map((technology) => (
+                              <li
+                                className="rounded-full border border-black/10 px-3 py-1.5 font-mono text-[10px] text-black/55"
+                                key={technology}
+                              >
+                                {technology}
+                              </li>
+                            ))}
+                          </ul>
                         </div>
-                        <h3 className="mb-4 text-3xl font-semibold tracking-[-0.04em]">
-                          {project.title}
-                        </h3>
-                        <p className="max-w-sm text-[15px] leading-7 text-black/55">
-                          {project.summary}
-                        </p>
-                        <ul
-                          aria-label={`${project.title} 기술`}
-                          className="mt-6 flex list-none flex-wrap gap-2 p-0"
+                        <Link
+                          aria-label={`${project.title} 케이스 스터디`}
+                          className={`mt-8 flex w-fit items-center gap-2 border-b border-black pb-1 text-xs font-semibold ${isFeatured ? "" : "lg:mt-auto"}`}
+                          to={`/projects/${project.slug}/`}
                         >
-                          {project.technologies.slice(0, 4).map((technology) => (
-                            <li
-                              className="rounded-full border border-black/10 px-3 py-1.5 font-mono text-[10px] text-black/55"
-                              key={technology}
-                            >
-                              {technology}
-                            </li>
-                          ))}
-                        </ul>
+                          케이스 스터디 <ArrowUpRight />
+                        </Link>
                       </div>
                       <Link
-                        aria-label={`${project.title} 케이스 스터디`}
-                        className="mt-8 flex w-fit items-center gap-2 border-b border-black pb-1 text-xs font-semibold lg:mt-auto"
+                        aria-label={`${project.title} 프로젝트 보기`}
+                        className={`${isFeatured ? "" : "mt-8 block"} transition-transform duration-500 group-hover:-translate-y-1`}
                         to={`/projects/${project.slug}/`}
                       >
-                        케이스 스터디 <ArrowUpRight />
+                        <ProjectVisual alt={project.image.alt} src={project.image.src} />
                       </Link>
-                    </div>
-                    <Link
-                      aria-label={`${project.title} 프로젝트 보기`}
-                      className="mt-8 block transition-transform duration-500 group-hover:-translate-y-1"
-                      to={`/projects/${project.slug}/`}
-                    >
-                      <ProjectVisual alt={project.image.alt} src={project.image.src} />
-                    </Link>
-                  </article>
-                </li>
-              ))}
+                    </article>
+                  </li>
+                );
+              })}
             </ol>
           </div>
         </section>
