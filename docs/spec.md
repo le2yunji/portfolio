@@ -8,7 +8,7 @@
 
 - React 19, TypeScript, Vite 8
 - React Router Framework Mode, 런타임 서버 없는 정적 프리렌더링
-- CSS Modules와 CSS 사용자 정의 속성
+- Tailwind CSS 4와 공통 기본 스타일
 - Vitest와 Testing Library
 - Vercel 정적 배포와 Vercel Web Analytics
 

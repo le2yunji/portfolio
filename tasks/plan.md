@@ -8,7 +8,7 @@
 
 - React Router Framework Mode와 Vite를 사용한다. `ssr: false`와 명시적 `prerender` 경로로 런타임 서버 없이 경로별 HTML을 만든다.
 - 프로젝트 콘텐츠는 타입이 있는 파일로 나누고 하나의 상세 라우트가 공통 레이아웃을 렌더링한다.
-- CSS Modules와 CSS 변수로 피그마 스타일을 표현한다. Tailwind는 사용하지 않는다.
+- 피그마 생성 코드의 Tailwind CSS 4 스타일 값을 프로젝트 구조에 맞게 사용한다.
 - 기능보다 증거가 먼저 보이도록 세 프로젝트를 제품 전체 소유, 3D 성능, 팀 협업 순서로 배치한다.
 
 ## Task List
