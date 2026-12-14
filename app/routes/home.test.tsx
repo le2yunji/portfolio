@@ -15,7 +15,7 @@ describe("Home", () => {
     expect(
       screen.getByRole("heading", {
         level: 1,
-        name: /사용자 문제를 제품으로 완성하는\s*프론트엔드 개발자/,
+        name: /아이디어를 제품으로,\s*배포까지 주도합니다\./,
       }),
     ).toBeInTheDocument();
 
@@ -40,6 +40,10 @@ describe("Home", () => {
     expect(screen.getByRole("link", { name: "교육" })).toHaveAttribute(
       "href",
       "/#education",
+    );
+    expect(screen.getByRole("link", { name: "프로젝트" })).toHaveAttribute(
+      "href",
+      "/#work",
     );
     expect(screen.getByRole("link", { name: "GitHub" })).toHaveAttribute(
       "href",

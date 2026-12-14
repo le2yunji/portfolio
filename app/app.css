@@ -1,75 +1,62 @@
-:root {
-  --color-background: #fbfbfa;
-  --color-surface: #f3f5f8;
-  --color-text: #171816;
-  --color-muted: #686a66;
-  --color-border: rgb(23 24 22 / 12%);
-  --color-accent: #2d63e2;
-  --space-page: clamp(1.25rem, 4vw, 4rem);
-  --space-section: clamp(5rem, 12vw, 10rem);
-  --content-width: 80rem;
-  font-family: "Noto Sans KR", "Apple SD Gothic Neo", Pretendard, sans-serif;
-  color: var(--color-text);
-  background: var(--color-background);
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
+@import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+KR:wght@400;500;600;700&display=swap");
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Noto Sans KR", "Apple SD Gothic Neo", sans-serif;
+  --font-mono: "IBM Plex Mono", monospace;
 }
 
-* {
-  box-sizing: border-box;
-}
-
-html {
-  scroll-behavior: smooth;
-}
-
-body {
-  margin: 0;
-  min-width: 20rem;
-  background: var(--color-background);
-  overflow-x: hidden;
-  word-break: keep-all;
-  overflow-wrap: break-word;
-}
-
-img {
-  display: block;
-  max-width: 100%;
-}
-
-a {
-  color: inherit;
-}
-
-button,
-a {
-  -webkit-tap-highlight-color: transparent;
-}
-
-:focus-visible {
-  outline: 0.1875rem solid currentColor;
-  outline-offset: 0.25rem;
-}
-
-.error-page {
-  display: grid;
-  min-height: 100vh;
-  place-content: center;
-  padding: var(--space-page);
-  text-align: center;
-}
-
-@media (prefers-reduced-motion: reduce) {
+@layer base {
   html {
-    scroll-behavior: auto;
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
   }
 
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    scroll-behavior: auto !important;
-    transition-duration: 0.01ms !important;
+  body {
+    margin: 0;
+    color: #171816;
+    background: #fbfbfa;
+  }
+
+  ::selection {
+    color: #fff;
+    background: #2563eb;
+  }
+
+  :where(a, button, input, select, textarea, summary, [role="button"], [role="tab"]):focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 3px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      scroll-behavior: auto !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer components {
+  .error-page {
+    display: grid;
+    min-height: 100svh;
+    padding: 2rem;
+    place-content: center;
+    text-align: center;
+  }
+
+  .error-page h1 {
+    margin: 0;
+    font-size: clamp(2rem, 8vw, 4.5rem);
+    letter-spacing: -0.05em;
+  }
+
+  .error-page p {
+    color: rgb(0 0 0 / 55%);
   }
 }
