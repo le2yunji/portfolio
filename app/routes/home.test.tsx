@@ -23,7 +23,7 @@ describe("Home", () => {
       screen.getByRole("link", { name: "소품지도 프로젝트 보기" }),
     ).toHaveAttribute("href", "/projects/sopum-map/");
     expect(
-      screen.getByRole("link", { name: "대감다이어리 프로젝트 보기" }),
+      screen.getByRole("link", { name: "나는야 말하는 감자 프로젝트 보기" }),
     ).toHaveAttribute("href", "/projects/deagamdiary/");
     expect(
       screen.getByRole("link", { name: "GlobalNomad 프로젝트 보기" }),
@@ -35,7 +35,7 @@ describe("Home", () => {
     expect(screen.getByText("숭실대학교")).toBeInTheDocument();
     expect(screen.getByText("코드잇 스프린트")).toBeInTheDocument();
     expect(
-      screen.getByRole("heading", { level: 2, name: "연락" }),
+      screen.getByRole("heading", { level: 2, name: "Contact" }),
     ).toBeInTheDocument();
     expect(screen.getByRole("link", { name: "교육" })).toHaveAttribute(
       "href",
@@ -48,6 +48,14 @@ describe("Home", () => {
     expect(screen.getByRole("link", { name: "GitHub" })).toHaveAttribute(
       "href",
       "https://github.com/le2yunji",
+    );
+    expect(screen.getByRole("link", { name: "이메일" })).toHaveAttribute(
+      "href",
+      "mailto:le2yunji@gmail.com",
+    );
+    expect(screen.getByRole("link", { name: "블로그" })).toHaveAttribute(
+      "href",
+      "https://velog.io/@leeyunji00/posts",
     );
 
     expect(

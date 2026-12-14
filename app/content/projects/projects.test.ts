@@ -32,6 +32,13 @@ describe("projects", () => {
     expect(getProjectBySlug("sopum-map")?.title).toBe("소품지도");
   });
 
+  it("identifies the graduation team project correctly", () => {
+    const project = getProjectBySlug("deagamdiary");
+
+    expect(project?.title).toBe("나는야 말하는 감자");
+    expect(project?.type).toBe("졸업 팀 프로젝트");
+  });
+
   it("returns undefined for an unknown slug", () => {
     expect(getProjectBySlug("unknown-project")).toBeUndefined();
   });

@@ -2,17 +2,17 @@ import type { Project } from "./project.types";
 
 export const deagamdiary = {
   slug: "deagamdiary",
-  title: "대감다이어리",
+  title: "나는야 말하는 감자",
   summary: "3D 장면을 탐색하며 여러 결말을 경험하는 웹 게임",
   description:
     "감자 캐릭터를 움직여 3D 공간을 탐색하고, 선택에 따라 다른 장면과 결말을 만나는 졸업 전시 웹 게임입니다.",
   focus: "단계적 로딩과 에셋 최적화",
-  type: "개인 프로젝트",
+  type: "졸업 팀 프로젝트",
   role: "프론트엔드 · 3D 웹 경험",
   technologies: ["React", "TypeScript", "React Three Fiber", "GSAP", "Cloudflare R2"],
   image: {
     src: "/images/projects/deagamdiary.png",
-    alt: "대감다이어리 웹 게임 공식 포스터",
+    alt: "나는야 말하는 감자 웹 게임 공식 포스터",
   },
   links: {
     github: "https://github.com/le2yunji/deagamdiary_react",

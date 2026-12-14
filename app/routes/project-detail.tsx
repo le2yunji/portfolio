@@ -54,7 +54,7 @@ export function ProjectDetailContent({ project }: { project: Project }) {
               <p className="mb-5 font-mono text-[11px] tracking-[0.18em] text-[#2563eb]">
                 {String(currentIndex + 1).padStart(2, "0")} / {project.focus}
               </p>
-              <h1 className="text-[clamp(3.5rem,8vw,7rem)] font-semibold leading-[0.95] tracking-[-0.065em]">
+              <h1 className="break-keep text-[clamp(3.5rem,8vw,7rem)] font-semibold leading-[0.95] tracking-[-0.065em]">
                 {project.title}
               </h1>
             </div>
