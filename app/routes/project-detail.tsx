@@ -26,7 +26,10 @@ export function meta({ loaderData }: Route.MetaArgs) {
   return [
     { title: `${loaderData.project.title} | 이윤지 포트폴리오` },
     { name: "description", content: loaderData.project.summary },
-    { property: "og:title", content: `${loaderData.project.title} | 이윤지 포트폴리오` },
+    {
+      property: "og:title",
+      content: `${loaderData.project.title} | 이윤지 포트폴리오`,
+    },
     { property: "og:description", content: loaderData.project.description },
     { property: "og:image", content: loaderData.project.image.src },
     { property: "og:type", content: "article" },
@@ -57,60 +60,72 @@ export function ProjectDetailContent({ project }: { project: Project }) {
               <h1 className="break-keep text-[clamp(3.5rem,8vw,7rem)] font-semibold leading-[0.95] tracking-[-0.065em]">
                 {project.title}
               </h1>
+              <p className="mt-5 text-[17px] leading-8 text-black/55">
+                {project.description}
+              </p>
             </div>
-            <p className="max-w-lg text-[17px] leading-8 text-black/55">
-              {project.description}
-            </p>
+          </div>
+          <div className="mt-14 border-y border-black/15 sm:mt-20">
+            <dl className="grid sm:grid-cols-2 lg:grid-cols-[0.8fr_0.8fr_1.4fr]">
+              <div className="border-b border-black/10 py-6 sm:border-r sm:px-6 lg:border-b-0 lg:pl-0">
+                <dt className="mb-3 font-mono text-[10px] tracking-[0.15em] text-black/35">
+                  ROLE
+                </dt>
+                <dd className="m-0 text-sm font-semibold leading-6">{project.role}</dd>
+              </div>
+              <div className="border-b border-black/10 py-6 sm:px-6 lg:border-r lg:border-b-0">
+                <dt className="mb-3 font-mono text-[10px] tracking-[0.15em] text-black/35">
+                  TYPE
+                </dt>
+                <dd className="m-0 text-sm font-semibold leading-6">{project.type}</dd>
+              </div>
+              <div className="py-6 sm:col-span-2 lg:col-span-1 lg:px-6">
+                <dt className="mb-3 font-mono text-[10px] tracking-[0.15em] text-black/35">
+                  TECH
+                </dt>
+                <dd className="m-0 text-sm font-semibold leading-6">
+                  {project.technologies.join(" · ")}
+                </dd>
+              </div>
+            </dl>
+
+            <nav
+              aria-label="프로젝트 외부 링크"
+              className="grid border-t border-black/15 text-xs font-semibold sm:grid-cols-2"
+            >
+              <a
+                aria-label="서비스 방문하기"
+                className="group flex items-center justify-between py-4 transition-colors hover:text-[#2563eb] sm:border-r sm:border-black/15 sm:px-6 sm:pl-0"
+                href={project.links.website}
+                rel="noreferrer"
+                target="_blank"
+              >
+                서비스 방문하기
+                <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-1 group-hover:-translate-y-1" />
+              </a>
+              <a
+                aria-label="GitHub에서 코드 보기"
+                className="group flex items-center justify-between border-t border-black/10 py-4 transition-colors hover:text-[#2563eb] sm:border-t-0 sm:px-6"
+                href={project.links.github}
+                rel="noreferrer"
+                target="_blank"
+              >
+                GitHub에서 코드 보기
+                <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-1 group-hover:-translate-y-1" />
+              </a>
+            </nav>
           </div>
         </section>
 
-        <section className="mx-auto max-w-[1400px] px-3 sm:px-6">
-          <ProjectVisual alt={project.image.alt} large src={project.image.src} />
+        <section className="mx-auto max-w-[1240px] px-3 sm:px-6">
+          <ProjectVisual
+            alt={project.image.alt}
+            large
+            src={project.image.src}
+          />
         </section>
 
         <section className="mx-auto max-w-[1240px] px-5 py-20 sm:px-8 sm:py-28">
-          <div className="grid gap-10 border-b border-black/15 pb-12 sm:grid-cols-3 sm:pb-16">
-            <div>
-              <p className="mb-3 font-mono text-[10px] tracking-[0.15em] text-black/35">
-                ROLE
-              </p>
-              <p className="text-sm font-semibold">{project.role}</p>
-            </div>
-            <div>
-              <p className="mb-3 font-mono text-[10px] tracking-[0.15em] text-black/35">
-                TYPE
-              </p>
-              <p className="text-sm font-semibold">{project.type}</p>
-            </div>
-            <div>
-              <p className="mb-3 font-mono text-[10px] tracking-[0.15em] text-black/35">
-                TECH
-              </p>
-              <p className="text-sm font-semibold">{project.technologies.join(" · ")}</p>
-            </div>
-          </div>
-
-          <div className="flex flex-wrap gap-x-6 gap-y-3 border-b border-black/15 py-6 text-xs font-semibold">
-            <a
-              aria-label="서비스 방문하기"
-              className="inline-flex items-center gap-2 border-b border-black pb-1"
-              href={project.links.website}
-              rel="noreferrer"
-              target="_blank"
-            >
-              서비스 방문하기 <ArrowUpRight />
-            </a>
-            <a
-              aria-label="GitHub에서 코드 보기"
-              className="inline-flex items-center gap-2 border-b border-black pb-1"
-              href={project.links.github}
-              rel="noreferrer"
-              target="_blank"
-            >
-              GitHub에서 코드 보기 <ArrowUpRight />
-            </a>
-          </div>
-
           <section
             aria-labelledby="problem-title"
             className="grid gap-14 py-20 lg:grid-cols-[0.55fr_1.45fr] lg:py-28"
@@ -125,16 +140,18 @@ export function ProjectDetailContent({ project }: { project: Project }) {
               >
                 풀어야 했던 문제
               </h2>
-              <p className="max-w-3xl text-lg leading-9 text-black/60">{project.problem}</p>
+              <p className="max-w-3xl text-lg leading-9 text-black/60">
+                {project.problem}
+              </p>
             </div>
           </section>
 
           <section
             aria-labelledby="approach-title"
-            className="rounded-[24px] bg-[#171816] px-6 py-16 text-white sm:px-14 sm:py-20"
+            className="bg-[#f5f5f5] px-6 py-16 sm:px-14 sm:py-20"
           >
             <div className="grid gap-14 lg:grid-cols-[0.55fr_1.45fr]">
-              <p className="font-mono text-[11px] tracking-[0.15em] text-white/40">
+              <p className="font-mono text-[11px] tracking-[0.15em]">
                 02 / APPROACH
               </p>
               <div>
@@ -147,10 +164,10 @@ export function ProjectDetailContent({ project }: { project: Project }) {
                 <ol className="m-0 list-none border-t border-white/15 p-0">
                   {project.contributions.map((contribution, index) => (
                     <li
-                      className="grid grid-cols-[36px_1fr] gap-4 border-b border-white/15 py-5 text-base leading-8 text-white/60"
+                      className="grid grid-cols-[36px_1fr] gap-4 border-b border-white/15 py-5 text-base leading-8"
                       key={contribution}
                     >
-                      <span className="font-mono text-[10px] text-white/35">
+                      <span className="font-mono text-[10px]">
                         {String(index + 1).padStart(2, "0")}
                       </span>
                       {contribution}
