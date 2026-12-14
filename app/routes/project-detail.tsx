@@ -1,11 +1,12 @@
 import { Link } from "react-router";
 
+import { ArrowUpRight } from "../components/arrow-up-right";
+import { ProjectVisual } from "../components/project-visual";
 import { SiteFooter } from "../components/site-footer";
 import { SiteHeader } from "../components/site-header";
-import type { Route } from "./+types/project-detail";
-import { getProjectBySlug, projects } from "../content/projects/projects";
 import type { Project } from "../content/projects/project.types";
-import styles from "./project-detail.module.css";
+import { getProjectBySlug, projects } from "../content/projects/projects";
+import type { Route } from "./+types/project-detail";
 
 export function loader({ params }: Route.LoaderArgs) {
   const project = getProjectBySlug(params.slug ?? "");
@@ -40,112 +41,181 @@ export function ProjectDetailContent({ project }: { project: Project }) {
   return (
     <>
       <SiteHeader />
-      <main className={styles.page}>
-        <nav aria-label="프로젝트 상세">
-          <Link className={styles.backLink} to="/#projects">
-            ← 프로젝트 목록
+      <main>
+        <section className="mx-auto max-w-[1240px] px-5 pb-16 pt-36 sm:px-8 sm:pb-24 sm:pt-44">
+          <Link
+            className="mb-12 inline-flex items-center gap-2 text-xs font-semibold text-black/50 hover:text-black"
+            to="/#work"
+          >
+            <span aria-hidden="true">←</span> 모든 프로젝트
           </Link>
-        </nav>
-
-        <header className={styles.hero}>
-          <p className={styles.focus}>{project.focus}</p>
-          <h1>{project.title}</h1>
-          <p className={styles.summary}>{project.description}</p>
-        </header>
-
-        <div className={styles.heroVisualWrap}>
-          <figure className={styles.heroVisual}>
-            <img src={project.image.src} alt={project.image.alt} />
-          </figure>
-        </div>
-
-        <section className={styles.overview} aria-label="프로젝트 개요">
-          <dl>
+          <div className="grid gap-10 lg:grid-cols-[1.3fr_0.7fr] lg:items-end">
             <div>
-              <dt>형태</dt>
-              <dd>{project.type}</dd>
+              <p className="mb-5 font-mono text-[11px] tracking-[0.18em] text-[#2563eb]">
+                {String(currentIndex + 1).padStart(2, "0")} / {project.focus}
+              </p>
+              <h1 className="text-[clamp(3.5rem,8vw,7rem)] font-semibold leading-[0.95] tracking-[-0.065em]">
+                {project.title}
+              </h1>
+            </div>
+            <p className="max-w-lg text-[17px] leading-8 text-black/55">
+              {project.description}
+            </p>
+          </div>
+        </section>
+
+        <section className="mx-auto max-w-[1400px] px-3 sm:px-6">
+          <ProjectVisual alt={project.image.alt} large src={project.image.src} />
+        </section>
+
+        <section className="mx-auto max-w-[1240px] px-5 py-20 sm:px-8 sm:py-28">
+          <div className="grid gap-10 border-b border-black/15 pb-12 sm:grid-cols-3 sm:pb-16">
+            <div>
+              <p className="mb-3 font-mono text-[10px] tracking-[0.15em] text-black/35">
+                ROLE
+              </p>
+              <p className="text-sm font-semibold">{project.role}</p>
             </div>
             <div>
-              <dt>담당</dt>
-              <dd>{project.role}</dd>
+              <p className="mb-3 font-mono text-[10px] tracking-[0.15em] text-black/35">
+                TYPE
+              </p>
+              <p className="text-sm font-semibold">{project.type}</p>
             </div>
             <div>
-              <dt>기술</dt>
-              <dd>{project.technologies.join(" · ")}</dd>
+              <p className="mb-3 font-mono text-[10px] tracking-[0.15em] text-black/35">
+                TECH
+              </p>
+              <p className="text-sm font-semibold">{project.technologies.join(" · ")}</p>
             </div>
-          </dl>
-          <div className={styles.externalLinks}>
-            <a aria-label="서비스 방문하기" href={project.links.website} rel="noreferrer" target="_blank">
-              서비스 방문하기 ↗
+          </div>
+
+          <div className="flex flex-wrap gap-x-6 gap-y-3 border-b border-black/15 py-6 text-xs font-semibold">
+            <a
+              aria-label="서비스 방문하기"
+              className="inline-flex items-center gap-2 border-b border-black pb-1"
+              href={project.links.website}
+              rel="noreferrer"
+              target="_blank"
+            >
+              서비스 방문하기 <ArrowUpRight />
             </a>
-            <a aria-label="GitHub에서 코드 보기" href={project.links.github} rel="noreferrer" target="_blank">
-              GitHub에서 코드 보기 ↗
+            <a
+              aria-label="GitHub에서 코드 보기"
+              className="inline-flex items-center gap-2 border-b border-black pb-1"
+              href={project.links.github}
+              rel="noreferrer"
+              target="_blank"
+            >
+              GitHub에서 코드 보기 <ArrowUpRight />
             </a>
           </div>
-        </section>
 
-        <section className={styles.storySection} aria-labelledby="problem-title">
-          <p className={styles.sectionIndex}>01 / CHALLENGE</p>
-          <div>
-            <h2 id="problem-title">문제</h2>
-            <p className={styles.lead}>{project.problem}</p>
-          </div>
-        </section>
-
-        <section className={styles.storySection} aria-labelledby="process-title">
-          <p className={styles.sectionIndex}>02 / APPROACH</p>
-          <div>
-            <h2 id="process-title">해결 과정</h2>
-            <ol className={styles.contributionList}>
-              {project.contributions.map((contribution, index) => (
-                <li key={contribution}>
-                  <span>{String(index + 1).padStart(2, "0")}</span>
-                  <p>{contribution}</p>
-                </li>
-              ))}
-            </ol>
-            <div className={styles.challengeList}>
-              {project.challenges.map((challenge, index) => (
-                <article key={challenge.title}>
-                  <p>CHALLENGE {String(index + 1).padStart(2, "0")}</p>
-                  <h3>{challenge.title}</h3>
-                  <dl>
-                    <div>
-                      <dt>상황</dt>
-                      <dd>{challenge.context}</dd>
-                    </div>
-                    <div>
-                      <dt>해결</dt>
-                      <dd>{challenge.action}</dd>
-                    </div>
-                    <div>
-                      <dt>결과</dt>
-                      <dd>{challenge.outcome}</dd>
-                    </div>
-                  </dl>
-                </article>
-              ))}
+          <section
+            aria-labelledby="problem-title"
+            className="grid gap-14 py-20 lg:grid-cols-[0.55fr_1.45fr] lg:py-28"
+          >
+            <p className="font-mono text-[11px] tracking-[0.15em] text-black/40">
+              01 / CHALLENGE
+            </p>
+            <div>
+              <h2
+                className="mb-8 text-3xl font-semibold tracking-[-0.04em] sm:text-5xl"
+                id="problem-title"
+              >
+                풀어야 했던 문제
+              </h2>
+              <p className="max-w-3xl text-lg leading-9 text-black/60">{project.problem}</p>
             </div>
-          </div>
-        </section>
+          </section>
 
-        <section className={styles.storySection} aria-labelledby="outcome-title">
-          <p className={styles.sectionIndex}>03 / OUTCOME</p>
-          <div>
-            <h2 id="outcome-title">결과와 회고</h2>
-            <ul className={styles.resultList}>
-              {project.results.map((result) => (
-                <li key={result}>{result}</li>
-              ))}
-            </ul>
-            <p className={styles.retrospective}>{project.retrospective}</p>
-          </div>
-        </section>
+          <section
+            aria-labelledby="approach-title"
+            className="rounded-[24px] bg-[#171816] px-6 py-16 text-white sm:px-14 sm:py-20"
+          >
+            <div className="grid gap-14 lg:grid-cols-[0.55fr_1.45fr]">
+              <p className="font-mono text-[11px] tracking-[0.15em] text-white/40">
+                02 / APPROACH
+              </p>
+              <div>
+                <h2
+                  className="mb-8 text-3xl font-semibold tracking-[-0.04em] sm:text-5xl"
+                  id="approach-title"
+                >
+                  단순하게, 그러나 단단하게
+                </h2>
+                <ol className="m-0 list-none border-t border-white/15 p-0">
+                  {project.contributions.map((contribution, index) => (
+                    <li
+                      className="grid grid-cols-[36px_1fr] gap-4 border-b border-white/15 py-5 text-base leading-8 text-white/60"
+                      key={contribution}
+                    >
+                      <span className="font-mono text-[10px] text-white/35">
+                        {String(index + 1).padStart(2, "0")}
+                      </span>
+                      {contribution}
+                    </li>
+                  ))}
+                </ol>
+                <div className="mt-12 flex flex-wrap gap-2">
+                  {project.technologies.map((technology) => (
+                    <span
+                      className="rounded-full border border-white/15 px-4 py-2 font-mono text-[10px] text-white/60"
+                      key={technology}
+                    >
+                      {technology}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </section>
 
-        <Link className={styles.nextProject} to={`/projects/${nextProject.slug}/`}>
-          <span>다음 프로젝트</span>
-          <strong>{nextProject.title} ↗</strong>
-        </Link>
+          <section
+            aria-labelledby="outcome-title"
+            className="grid gap-14 py-20 lg:grid-cols-[0.55fr_1.45fr] lg:py-28"
+          >
+            <p className="font-mono text-[11px] tracking-[0.15em] text-black/40">
+              03 / OUTCOME
+            </p>
+            <div>
+              <h2
+                className="mb-8 text-3xl font-semibold tracking-[-0.04em] sm:text-5xl"
+                id="outcome-title"
+              >
+                결과와 회고
+              </h2>
+              <p className="mb-14 max-w-3xl text-lg leading-9 text-black/60">
+                {project.retrospective}
+              </p>
+              <ol className="m-0 grid list-none gap-4 p-0 sm:grid-cols-3">
+                {project.results.map((result, index) => (
+                  <li className="border-t border-black/15 pt-6" key={result}>
+                    <p className="mb-3 text-4xl font-semibold tracking-[-0.05em] text-[#2563eb]">
+                      {String(index + 1).padStart(2, "0")}
+                    </p>
+                    <p className="text-xs leading-6 text-black/55">{result}</p>
+                  </li>
+                ))}
+              </ol>
+            </div>
+          </section>
+
+          <Link
+            className="group flex items-end justify-between border-t border-black/15 py-12 sm:py-16"
+            to={`/projects/${nextProject.slug}/`}
+          >
+            <div>
+              <p className="mb-4 font-mono text-[10px] tracking-[0.15em] text-black/40">
+                NEXT PROJECT
+              </p>
+              <p className="text-3xl font-semibold tracking-[-0.04em] sm:text-5xl">
+                {nextProject.title}
+              </p>
+            </div>
+            <ArrowUpRight className="h-8 w-8 transition-transform group-hover:translate-x-1 group-hover:-translate-y-1" />
+          </Link>
+        </section>
       </main>
       <SiteFooter />
     </>

@@ -18,10 +18,10 @@ describe("ProjectDetailContent", () => {
     ).toBeInTheDocument();
     expect(screen.getByText("프론트엔드 · 백엔드 · 배포")).toBeInTheDocument();
     expect(
-      screen.getByRole("heading", { level: 2, name: "문제" }),
+      screen.getByRole("heading", { level: 2, name: "풀어야 했던 문제" }),
     ).toBeInTheDocument();
     expect(
-      screen.getByRole("heading", { level: 2, name: "해결 과정" }),
+      screen.getByRole("heading", { level: 2, name: "단순하게, 그러나 단단하게" }),
     ).toBeInTheDocument();
     expect(
       screen.getByRole("heading", { level: 2, name: "결과와 회고" }),
