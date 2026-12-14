@@ -231,7 +231,7 @@ export function ProjectDetailContent({ project }: { project: Project }) {
 
           <Link
             className="group flex items-end justify-between border-t border-black/15 py-12 sm:py-16"
-            to={`/projects/${nextProject.slug}/`}
+            to={`/projects/${nextProject.slug}`}
           >
             <div>
               <p className="mb-4 font-mono text-[10px] tracking-[0.15em] text-black/40">

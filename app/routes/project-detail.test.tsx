@@ -34,5 +34,8 @@ describe("ProjectDetailContent", () => {
       "href",
       "https://www.sopummap.com",
     );
+    expect(
+      screen.getByRole("link", { name: /나는야 말하는 감자/ }),
+    ).toHaveAttribute("href", "/projects/deagamdiary");
   });
 });

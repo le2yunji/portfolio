@@ -21,13 +21,13 @@ describe("Home", () => {
 
     expect(
       screen.getByRole("link", { name: "소품지도 프로젝트 보기" }),
-    ).toHaveAttribute("href", "/projects/sopum-map/");
+    ).toHaveAttribute("href", "/projects/sopum-map");
     expect(
       screen.getByRole("link", { name: "나는야 말하는 감자 프로젝트 보기" }),
-    ).toHaveAttribute("href", "/projects/deagamdiary/");
+    ).toHaveAttribute("href", "/projects/deagamdiary");
     expect(
       screen.getByRole("link", { name: "GlobalNomad 프로젝트 보기" }),
-    ).toHaveAttribute("href", "/projects/global-nomad/");
+    ).toHaveAttribute("href", "/projects/global-nomad");
 
     expect(
       screen.getByRole("link", { name: "소품지도 서비스 방문하기" }),
