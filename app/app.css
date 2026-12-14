@@ -4,11 +4,6 @@
 @theme {
   --font-sans: "Noto Sans KR", "Apple SD Gothic Neo", sans-serif;
   --font-mono: "IBM Plex Mono", monospace;
-  --color-accent: #2563eb;
-  --color-accent-soft: #eef2ff;
-  --color-ink: #171816;
-  --color-panel: #f3f5f8;
-  --color-paper: #fbfbfa;
 }
 
 @layer base {
@@ -20,13 +15,13 @@
 
   body {
     margin: 0;
-    color: var(--color-ink);
-    background: var(--color-paper);
+    color: #171816;
+    background: #fbfbfa;
   }
 
   ::selection {
     color: #fff;
-    background: var(--color-accent);
+    background: #2563eb;
   }
 
   :where(a, button, input, select, textarea, summary, [role="button"], [role="tab"]):focus-visible {
