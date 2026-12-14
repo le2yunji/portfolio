@@ -17,7 +17,8 @@ export function meta() {
     { property: "og:title", content: "이윤지 | 프론트엔드 개발자" },
     {
       property: "og:description",
-      content: "프론트엔드부터 API, 테스트, 배포까지 제품의 전체 흐름을 구현합니다.",
+      content:
+        "프론트엔드부터 API, 테스트, 배포까지 제품의 전체 흐름을 구현합니다.",
     },
     { property: "og:type", content: "website" },
     { property: "og:image", content: "/og-image.png" },
@@ -39,7 +40,7 @@ export default function Home() {
               <span className="absolute h-full w-full animate-ping rounded-full bg-[#2563eb] opacity-50" />
               <span className="relative h-2 w-2 rounded-full bg-[#2563eb]" />
             </span>
-            문제를 구조적으로 분석하고 끝까지 해결하는 프론트엔드 개발자
+            탄탄한 책임감으로 서비스 성장에 기여하는 프론트엔드 개발자
           </p>
           <h1
             className="max-w-[980px] text-[clamp(2.75rem,7vw,6.25rem)] font-semibold leading-[calc(0.98em+2px)] tracking-[-0.06em]"
@@ -50,9 +51,9 @@ export default function Home() {
             <span className="text-[#2563eb]">배포까지 주도</span>합니다.
           </h1>
           <div className="mt-12 flex flex-col justify-between gap-9 border-t border-black/15 pt-7 sm:flex-row sm:items-end">
-            <p className="max-w-[590px] text-[17px] leading-[1.75] tracking-[-0.025em] text-black/60 sm:text-lg">
-              안녕하세요, 이윤지입니다. 프론트엔드부터 API, 테스트, 배포까지 제품의
-              전체 흐름을 이해하고 구현합니다.
+            <p className="max-w-[620px] text-[17px] leading-[1.75] tracking-[-0.025em] text-black/60 sm:text-lg">
+              안녕하세요, 이윤지입니다. 프론트엔드부터 API, 테스트, 배포까지
+              제품의 전체 흐름을 이해하고 구현합니다.
             </p>
             <a
               className="w-fit rounded-full bg-[#171816] px-5 py-3 text-xs font-semibold text-white transition-transform hover:-translate-y-0.5"
@@ -92,7 +93,8 @@ export default function Home() {
                       <div>
                         <div className="mb-7 flex items-center justify-between text-[11px] font-medium text-black/45">
                           <span>
-                            {String(index + 1).padStart(2, "0")} / {project.focus}
+                            {String(index + 1).padStart(2, "0")} /{" "}
+                            {project.focus}
                           </span>
                           <span>{project.type}</span>
                         </div>
@@ -106,14 +108,16 @@ export default function Home() {
                           aria-label={`${project.title} 기술`}
                           className="mt-6 flex list-none flex-wrap gap-2 p-0"
                         >
-                          {project.technologies.slice(0, 4).map((technology) => (
-                            <li
-                              className="rounded-full border border-black/10 px-3 py-1.5 font-mono text-[10px] text-black/55"
-                              key={technology}
-                            >
-                              {technology}
-                            </li>
-                          ))}
+                          {project.technologies
+                            .slice(0, 4)
+                            .map((technology) => (
+                              <li
+                                className="rounded-full border border-black/10 px-3 py-1.5 font-mono text-[10px] text-black/55"
+                                key={technology}
+                              >
+                                {technology}
+                              </li>
+                            ))}
                         </ul>
                       </div>
                       <a
@@ -131,7 +135,10 @@ export default function Home() {
                       className="transition-transform duration-500 group-hover:-translate-y-1"
                       to={`/projects/${project.slug}/`}
                     >
-                      <ProjectVisual alt={project.image.alt} src={project.image.src} />
+                      <ProjectVisual
+                        alt={project.image.alt}
+                        src={project.image.src}
+                      />
                     </Link>
                   </article>
                 </li>
@@ -172,8 +179,12 @@ export default function Home() {
                 </p>
                 <div>
                   <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-                    <h3 className="text-xl font-semibold tracking-[-0.03em]">숭실대학교</h3>
-                    <span className="text-xs text-black/45">글로벌미디어학부</span>
+                    <h3 className="text-xl font-semibold tracking-[-0.03em]">
+                      숭실대학교
+                    </h3>
+                    <span className="text-xs text-black/45">
+                      글로벌미디어학부
+                    </span>
                   </div>
                 </div>
               </article>
@@ -186,7 +197,9 @@ export default function Home() {
                     <h3 className="text-xl font-semibold tracking-[-0.03em]">
                       코드잇 스프린트
                     </h3>
-                    <span className="text-xs text-black/45">프론트엔드 엔지니어</span>
+                    <span className="text-xs text-black/45">
+                      프론트엔드 엔지니어
+                    </span>
                   </div>
                   <span className="inline-flex rounded-full bg-[#eef2ff] px-3 py-1.5 text-[11px] font-medium text-[#2563eb]">
                     수료

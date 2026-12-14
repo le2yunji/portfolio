@@ -16,7 +16,7 @@ export const sopumMap = {
   },
   links: {
     github: "https://github.com/le2yunji/sopum-map",
-    website: "https://sopum-map-frontend.vercel.app",
+    website: "https://www.sopummap.com",
   },
   problem:
     "소품샵 정보는 여러 채널에 흩어져 있고, 장소를 발견한 뒤 저장하고 방문을 기록하는 과정도 서로 끊겨 있었습니다. 탐색부터 방문까지 한 흐름으로 이어지는 제품이 필요했습니다.",

@@ -31,7 +31,7 @@ describe("Home", () => {
 
     expect(
       screen.getByRole("link", { name: "소품지도 서비스 방문하기" }),
-    ).toHaveAttribute("href", "https://sopum-map-frontend.vercel.app");
+    ).toHaveAttribute("href", "https://www.sopummap.com");
     expect(
       screen.getByRole("link", { name: "나는야 말하는 감자 서비스 방문하기" }),
     ).toHaveAttribute("href", "https://iamtalkingpotato.vercel.app");

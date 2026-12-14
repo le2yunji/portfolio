@@ -32,7 +32,7 @@ describe("ProjectDetailContent", () => {
     );
     expect(screen.getByRole("link", { name: "서비스 방문하기" })).toHaveAttribute(
       "href",
-      "https://sopum-map-frontend.vercel.app",
+      "https://www.sopummap.com",
     );
   });
 });
