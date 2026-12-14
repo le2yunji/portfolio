@@ -1,0 +1,121 @@
+.hero,
+.projects {
+  width: min(100%, var(--content-width));
+  margin-inline: auto;
+  padding-inline: var(--space-page);
+}
+
+.hero {
+  display: grid;
+  min-height: 100svh;
+  align-content: center;
+  padding-block: 6rem;
+}
+
+.eyebrow,
+.sectionHeader > p,
+.projectIndex {
+  margin: 0;
+  color: var(--color-muted);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.title {
+  max-width: 14ch;
+  margin: 2rem 0;
+  font-size: clamp(2.75rem, 8vw, 7rem);
+  font-weight: 600;
+  letter-spacing: -0.065em;
+  line-height: 0.95;
+  text-wrap: balance;
+}
+
+.introduction {
+  max-width: 34rem;
+  margin: 0;
+  color: var(--color-muted);
+  font-size: clamp(1rem, 2vw, 1.25rem);
+  line-height: 1.7;
+}
+
+.primaryLink {
+  width: fit-content;
+  margin-top: 2.5rem;
+  padding-bottom: 0.25rem;
+  border-bottom: 0.0625rem solid currentColor;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.projects {
+  padding-block: var(--space-section);
+  border-top: 0.0625rem solid var(--color-border);
+}
+
+.sectionHeader {
+  display: grid;
+  grid-template-columns: minmax(8rem, 0.35fr) 1fr;
+  gap: 2rem;
+  margin-bottom: 4rem;
+}
+
+.sectionHeader h2 {
+  max-width: 18ch;
+  margin: 0;
+  font-size: clamp(2rem, 5vw, 4.5rem);
+  font-weight: 500;
+  letter-spacing: -0.045em;
+  line-height: 1.05;
+}
+
+.projectList {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.projectItem {
+  display: grid;
+  grid-template-columns: minmax(8rem, 0.35fr) 1fr auto;
+  gap: 2rem;
+  align-items: baseline;
+  padding-block: 2.5rem;
+  border-top: 0.0625rem solid var(--color-border);
+}
+
+.projectItem h3,
+.projectItem p {
+  margin: 0;
+}
+
+.projectItem h3 {
+  font-size: clamp(1.75rem, 4vw, 3.5rem);
+  font-weight: 500;
+  letter-spacing: -0.04em;
+}
+
+.projectItem > p:not(.projectIndex) {
+  display: none;
+}
+
+.projectItem a {
+  font-weight: 700;
+  text-underline-offset: 0.25rem;
+}
+
+@media (max-width: 48rem) {
+  .sectionHeader,
+  .projectItem {
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+  }
+
+  .projectItem > p:not(.projectIndex) {
+    display: block;
+    color: var(--color-muted);
+    line-height: 1.6;
+  }
+}
