@@ -199,7 +199,7 @@ export function ProjectDetailContent({ project }: { project: Project }) {
               <p className="mb-12 max-w-3xl text-[17px] leading-8 tracking-[-0.015em] text-black/60 sm:mb-14 sm:text-lg sm:leading-9">
                 {project.retrospective}
               </p>
-              <ol className="m-0 max-w-3xl list-none border-t border-black/15 p-0">
+              <ol className="m-0 w-full list-none border-t border-black/15 p-0">
                 {project.results.map((result, index) => (
                   <li
                     className="grid grid-cols-[2.75rem_1fr] gap-4 border-b border-black/15 py-6 sm:grid-cols-[4rem_1fr] sm:gap-8 sm:py-7"
