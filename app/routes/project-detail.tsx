@@ -161,7 +161,7 @@ export function ProjectDetailContent({ project }: { project: Project }) {
 
                   <div className="mt-10 grid border-y border-black/10 sm:grid-cols-2 sm:mt-14">
                     <article className="py-7 sm:pr-10 sm:py-9">
-                      <h3 className="mb-5 text-base font-semibold tracking-[-0.02em] text-[#2563eb]">
+                      <h3 className="mb-5 text-base font-semibold tracking-[-0.02em] text-black/60">
                         문제
                       </h3>
                       <p className="text-[17px] leading-8 tracking-[-0.015em] text-black/60">
