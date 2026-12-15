@@ -199,13 +199,18 @@ export function ProjectDetailContent({ project }: { project: Project }) {
               <p className="mb-12 max-w-3xl text-[17px] leading-8 tracking-[-0.015em] text-black/60 sm:mb-14 sm:text-lg sm:leading-9">
                 {project.retrospective}
               </p>
-              <ol className="m-0 grid list-none gap-4 p-0 sm:grid-cols-3">
+              <ol className="m-0 max-w-3xl list-none border-t border-black/15 p-0">
                 {project.results.map((result, index) => (
-                  <li className="border-t border-black/15 pt-6" key={result}>
-                    <p className="mb-3 text-4xl font-semibold tracking-[-0.05em] text-[#2563eb]">
+                  <li
+                    className="grid grid-cols-[2.75rem_1fr] gap-4 border-b border-black/15 py-6 sm:grid-cols-[4rem_1fr] sm:gap-8 sm:py-7"
+                    key={result}
+                  >
+                    <p className="pt-0.5 text-xl font-semibold tracking-[-0.04em] text-[#2563eb]">
                       {String(index + 1).padStart(2, "0")}
                     </p>
-                    <p className="text-sm leading-7 text-black/55">{result}</p>
+                    <p className="text-[17px] leading-8 tracking-[-0.015em] text-black/60">
+                      {result}
+                    </p>
                   </li>
                 ))}
               </ol>
