@@ -17,12 +17,25 @@ describe("ProjectDetailContent", () => {
       screen.getByRole("heading", { level: 1, name: "소품지도" }),
     ).toBeInTheDocument();
     expect(screen.getByText("프론트엔드 · 백엔드 · 배포")).toBeInTheDocument();
+    expect(screen.getAllByRole("heading", { level: 3, name: "문제" })).toHaveLength(
+      sopumMap.challenges.length,
+    );
+    expect(screen.getAllByRole("heading", { level: 3, name: "해결" })).toHaveLength(
+      sopumMap.challenges.length,
+    );
     expect(
-      screen.getByRole("heading", { level: 2, name: "풀어야 했던 문제" }),
-    ).toBeInTheDocument();
+      screen.queryByRole("heading", { level: 2, name: "풀어야 했던 문제" }),
+    ).not.toBeInTheDocument();
     expect(
-      screen.getByRole("heading", { level: 2, name: "단순하게, 그러나 단단하게" }),
-    ).toBeInTheDocument();
+      screen.queryByRole("heading", { level: 2, name: "단순하게, 그러나 단단하게" }),
+    ).not.toBeInTheDocument();
+    for (const challenge of sopumMap.challenges) {
+      expect(
+        screen.getByRole("heading", { level: 2, name: challenge.title }),
+      ).toBeInTheDocument();
+      expect(screen.getByText(challenge.context)).toBeInTheDocument();
+      expect(screen.getByText(challenge.action)).toBeInTheDocument();
+    }
     expect(
       screen.getByRole("heading", { level: 2, name: "결과와 회고" }),
     ).toBeInTheDocument();

@@ -57,7 +57,7 @@ export function ProjectDetailContent({ project }: { project: Project }) {
               <p className="mb-5 font-mono text-[11px] tracking-[0.18em] text-[#2563eb]">
                 {String(currentIndex + 1).padStart(2, "0")} / {project.focus}
               </p>
-              <h1 className="max-w-[760px] break-keep text-[clamp(3.25rem,7vw,6rem)] font-semibold leading-none tracking-[-0.06em]">
+              <h1 className="max-w-[760px] break-keep text-[clamp(3.25rem,7vw,90px)] font-semibold leading-none tracking-[-0.06em]">
                 {project.title}
               </h1>
               <p className="mt-8 max-w-[620px] text-[17px] leading-8 tracking-[-0.02em] text-black/55 sm:text-lg">
@@ -137,74 +137,57 @@ export function ProjectDetailContent({ project }: { project: Project }) {
         </section>
 
         <section className="mx-auto max-w-[1240px] px-5 py-16 sm:px-8 sm:py-24">
-          <section
-            aria-labelledby="problem-title"
-            className="grid gap-8 py-16 sm:py-24 lg:grid-cols-[0.55fr_1.45fr] lg:gap-14"
-          >
-            <p className="font-mono text-[11px] tracking-[0.15em] text-black/40">
-              01 / CHALLENGE
-            </p>
-            <div>
-              <h2
-                className="mb-8 text-3xl font-semibold tracking-[-0.04em] sm:text-5xl"
-                id="problem-title"
-              >
-                풀어야 했던 문제
-              </h2>
-              <p className="max-w-3xl text-[17px] leading-8 tracking-[-0.015em] text-black/60 sm:text-lg sm:leading-9">
-                {project.problem}
-              </p>
-            </div>
-          </section>
+          <div className="border-t border-black/15">
+            {project.challenges.map((challenge, index) => {
+              const challengeTitleId = `challenge-${index + 1}-title`;
 
-          <section
-            aria-labelledby="approach-title"
-            className="bg-[#f3f5f8] px-6 py-14 sm:px-14 sm:py-20"
-          >
-            <div className="grid gap-8 lg:grid-cols-[0.55fr_1.45fr] lg:gap-14">
-              <p className="font-mono text-[11px] tracking-[0.15em] text-black/40">
-                02 / APPROACH
-              </p>
-              <div>
-                <h2
-                  className="mb-8 text-3xl font-semibold tracking-[-0.04em] sm:text-5xl"
-                  id="approach-title"
+              return (
+                <section
+                  aria-labelledby={challengeTitleId}
+                  className="border-b border-black/15 py-16 sm:py-24"
+                  key={challenge.title}
                 >
-                  단순하게, 그러나 단단하게
-                </h2>
-                <ol className="m-0 list-none border-t border-black/10 p-0">
-                  {project.contributions.map((contribution, index) => (
-                    <li
-                      className="grid grid-cols-[36px_1fr] gap-4 border-b border-black/10 py-5 text-[17px] leading-8 tracking-[-0.015em] text-black/65"
-                      key={contribution}
+                  <header>
+                    <p className="mb-6 font-mono text-[13px] font-medium tracking-[0.12em] text-black/40">
+                      {String(index + 1).padStart(2, "0")}
+                    </p>
+                    <h2
+                      className="max-w-3xl text-3xl font-semibold tracking-[-0.04em] sm:text-[40px]"
+                      id={challengeTitleId}
                     >
-                      <span className="pt-0.5 font-mono text-[10px] text-[#2563eb]">
-                        {String(index + 1).padStart(2, "0")}
-                      </span>
-                      {contribution}
-                    </li>
-                  ))}
-                </ol>
-                <div className="mt-12 flex flex-wrap gap-2">
-                  {project.technologies.map((technology) => (
-                    <span
-                      className="rounded-full border border-black/10 bg-white px-4 py-2 font-mono text-[10px] text-black/55"
-                      key={technology}
-                    >
-                      {technology}
-                    </span>
-                  ))}
-                </div>
-              </div>
-            </div>
-          </section>
+                      {challenge.title}
+                    </h2>
+                  </header>
+
+                  <div className="mt-10 grid border-y border-black/10 sm:grid-cols-2 sm:mt-14">
+                    <article className="py-7 sm:pr-10 sm:py-9">
+                      <h3 className="mb-5 text-base font-semibold tracking-[-0.02em] text-black/60">
+                        문제
+                      </h3>
+                      <p className="text-[17px] leading-8 tracking-[-0.015em] text-black/60">
+                        {challenge.context}
+                      </p>
+                    </article>
+                    <article className="border-t border-black/10 py-7 sm:border-l sm:border-t-0 sm:py-9 sm:pl-10">
+                      <h3 className="mb-5 text-base font-semibold tracking-[-0.02em] text-[#2563eb]">
+                        해결
+                      </h3>
+                      <p className="text-[17px] leading-8 tracking-[-0.015em] text-black/60">
+                        {challenge.action}
+                      </p>
+                    </article>
+                  </div>
+                </section>
+              );
+            })}
+          </div>
 
           <section
             aria-labelledby="outcome-title"
-            className="grid gap-8 py-16 sm:py-24 lg:grid-cols-[0.55fr_1.45fr] lg:gap-14"
+            className="py-16 sm:py-24"
           >
-            <p className="font-mono text-[11px] tracking-[0.15em] text-black/40">
-              03 / OUTCOME
+            <p className="mb-6 font-mono text-[13px] font-medium tracking-[0.12em] text-black/40">
+              {String(project.challenges.length + 1).padStart(2, "0")}
             </p>
             <div>
               <h2
@@ -216,13 +199,18 @@ export function ProjectDetailContent({ project }: { project: Project }) {
               <p className="mb-12 max-w-3xl text-[17px] leading-8 tracking-[-0.015em] text-black/60 sm:mb-14 sm:text-lg sm:leading-9">
                 {project.retrospective}
               </p>
-              <ol className="m-0 grid list-none gap-4 p-0 sm:grid-cols-3">
+              <ol className="m-0 w-full list-none border-t border-black/15 p-0">
                 {project.results.map((result, index) => (
-                  <li className="border-t border-black/15 pt-6" key={result}>
-                    <p className="mb-3 text-4xl font-semibold tracking-[-0.05em] text-[#2563eb]">
+                  <li
+                    className="grid grid-cols-[2.75rem_1fr] gap-4 border-b border-black/15 py-6 sm:grid-cols-[4rem_1fr] sm:gap-8 sm:py-7"
+                    key={result}
+                  >
+                    <p className="pt-0.5 text-xl font-semibold tracking-[-0.04em] text-[#2563eb]">
                       {String(index + 1).padStart(2, "0")}
                     </p>
-                    <p className="text-sm leading-7 text-black/55">{result}</p>
+                    <p className="text-[17px] leading-8 tracking-[-0.015em] text-black/60">
+                      {result}
+                    </p>
                   </li>
                 ))}
               </ol>
