@@ -43,7 +43,7 @@ export default function Home() {
             탄탄한 책임감으로 서비스 성장에 기여하는 프론트엔드 개발자
           </p>
           <h1
-            className="max-w-[980px] text-[clamp(2.75rem,7vw,6.25rem)] font-semibold leading-[calc(0.98em+2px)] tracking-[-0.06em]"
+            className="max-w-[980px] text-[36px] font-semibold leading-[calc(0.98em+2px)] tracking-[-0.06em] sm:text-[clamp(2.75rem,7vw,6.25rem)]"
             id="hero-title"
           >
             아이디어를 제품으로,
