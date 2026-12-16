@@ -43,17 +43,23 @@ export default function Home() {
             탄탄한 책임감으로 서비스 성장에 기여하는 프론트엔드 개발자
           </p>
           <h1
-            className="max-w-[980px] text-[36px] font-semibold leading-[calc(0.98em+2px)] tracking-[-0.06em] sm:text-[clamp(2.75rem,7vw,6.25rem)]"
+            className="max-w-[980px] text-[clamp(20px,6.25vw,36px)] font-semibold leading-[calc(0.98em+2px)] tracking-[-0.06em] sm:text-[clamp(2.75rem,6vw,4.5rem)]"
             id="hero-title"
           >
-            아이디어를 제품으로,
-            <br />
-            <span className="text-[#2563eb]">배포까지 주도</span>합니다.
+            <span className="block whitespace-nowrap">
+              어떻게 만들지 고민할 때,
+            </span>
+            <span className="block whitespace-nowrap">
+              <span className="text-[#2563eb]">왜 만드는지도</span> 함께
+              생각합니다.
+            </span>
           </h1>
           <div className="mt-12 flex flex-col justify-between gap-9 border-t border-black/15 pt-7 sm:flex-row sm:items-end">
             <p className="max-w-[620px] text-[17px] leading-[1.75] tracking-[-0.025em] text-black/60 sm:text-lg">
-              안녕하세요, 이윤지입니다. 프론트엔드부터 API, 테스트, 배포까지
-              제품의 전체 흐름을 이해하고 구현합니다.
+              안녕하세요. 이윤지입니다. 기획부터 디자인, 개발까지 다양한 경험을
+              바탕으로
+              <br className="hidden sm:block" /> 서비스의 목적과 비즈니스의 맥락을
+              이해하며 개발하고자 합니다.
             </p>
             <a
               className="w-fit rounded-full bg-[#171816] px-5 py-3 text-xs font-semibold text-white transition-transform hover:-translate-y-0.5"
@@ -88,51 +94,38 @@ export default function Home() {
             <ol aria-labelledby="projects-title" className="m-0 list-none p-0">
               {projects.map((project, index) => (
                 <li key={project.slug}>
-                  <article className="group grid gap-8 border-t border-black/15 py-10 lg:grid-cols-[0.8fr_1.5fr] lg:gap-16 lg:py-14">
-                    <div className="flex flex-col justify-between">
-                      <div>
-                        <div className="mb-7 flex items-center justify-between text-[11px] font-medium text-black/45">
-                          <span>
-                            {String(index + 1).padStart(2, "0")} /{" "}
-                            {project.focus}
-                          </span>
-                          <span>{project.type}</span>
-                        </div>
-                        <h3 className="mb-4 text-3xl font-semibold tracking-[-0.04em]">
-                          {project.title}
-                        </h3>
-                        <p className="max-w-sm text-[15px] leading-7 text-black/55">
-                          {project.summary}
-                        </p>
-                        <ul
-                          aria-label={`${project.title} 기술`}
-                          className="mt-6 flex list-none flex-wrap gap-2 p-0"
-                        >
-                          {project.technologies
-                            .slice(0, 4)
-                            .map((technology) => (
-                              <li
-                                className="rounded-full border border-black/10 px-3 py-1.5 font-mono text-[10px] text-black/55"
-                                key={technology}
-                              >
-                                {technology}
-                              </li>
-                            ))}
-                        </ul>
+                  <article className="group grid gap-8 border-t border-black/15 py-10 lg:grid-cols-[0.8fr_1.5fr] lg:grid-rows-[1fr_auto] lg:gap-x-16 lg:gap-y-8 lg:py-14">
+                    <div>
+                      <div className="mb-7 flex items-center justify-between text-[11px] font-medium text-black/45">
+                        <span>
+                          {String(index + 1).padStart(2, "0")} /{" "}
+                          {project.focus}
+                        </span>
+                        <span>{project.type}</span>
                       </div>
-                      <a
-                        aria-label={`${project.title} 서비스 방문하기`}
-                        className="mt-8 flex w-fit items-center gap-2 border-b border-black pb-1 text-xs font-semibold"
-                        href={project.links.website}
-                        rel="noreferrer"
-                        target="_blank"
+                      <h3 className="mb-3 text-3xl font-semibold tracking-[-0.04em]">
+                        {project.title}
+                      </h3>
+                      <p className="max-w-sm text-[15px] leading-7 text-black/55">
+                        {project.summary}
+                      </p>
+                      <ul
+                        aria-label={`${project.title} 기술`}
+                        className="mt-3 flex list-none flex-wrap gap-2 p-0"
                       >
-                        서비스 방문하기 <ArrowUpRight />
-                      </a>
+                        {project.technologies.slice(0, 4).map((technology) => (
+                          <li
+                            className="rounded-full border border-black/10 px-3 py-1.5 font-mono text-[10px] text-black/55"
+                            key={technology}
+                          >
+                            {technology}
+                          </li>
+                        ))}
+                      </ul>
                     </div>
                     <Link
                       aria-label={`${project.title} 프로젝트 보기`}
-                      className="transition-transform duration-500 group-hover:-translate-y-1"
+                      className="transition-transform duration-500 group-hover:-translate-y-1 lg:col-start-2 lg:row-span-2 lg:row-start-1"
                       to={`/projects/${project.slug}`}
                     >
                       <ProjectVisual
@@ -140,6 +133,15 @@ export default function Home() {
                         src={project.image.src}
                       />
                     </Link>
+                    <a
+                      aria-label={`${project.title} 서비스 방문하기`}
+                      className="flex w-fit items-center gap-2 border-b border-black pb-1 text-xs font-semibold lg:col-start-1 lg:row-start-2 lg:self-end"
+                      href={project.links.website}
+                      rel="noreferrer"
+                      target="_blank"
+                    >
+                      서비스 방문하기 <ArrowUpRight />
+                    </a>
                   </article>
                 </li>
               ))}

@@ -15,8 +15,14 @@ describe("Home", () => {
     expect(
       screen.getByRole("heading", {
         level: 1,
-        name: /아이디어를 제품으로,\s*배포까지 주도합니다\./,
+        name: /어떻게 만들지 고민할 때,\s*왜 만드는지도 함께 생각합니다\./,
       }),
+    ).toBeInTheDocument();
+
+    expect(
+      screen.getByText(
+        /안녕하세요\. 이윤지입니다\. 기획부터 디자인, 개발까지 다양한 경험을 바탕으로\s*서비스의 목적과 비즈니스의 맥락을 이해하며 개발하고자 합니다\./,
+      ),
     ).toBeInTheDocument();
 
     expect(
