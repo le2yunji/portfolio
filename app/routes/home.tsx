@@ -88,51 +88,38 @@ export default function Home() {
             <ol aria-labelledby="projects-title" className="m-0 list-none p-0">
               {projects.map((project, index) => (
                 <li key={project.slug}>
-                  <article className="group grid gap-8 border-t border-black/15 py-10 lg:grid-cols-[0.8fr_1.5fr] lg:gap-16 lg:py-14">
-                    <div className="flex flex-col justify-between">
-                      <div>
-                        <div className="mb-7 flex items-center justify-between text-[11px] font-medium text-black/45">
-                          <span>
-                            {String(index + 1).padStart(2, "0")} /{" "}
-                            {project.focus}
-                          </span>
-                          <span>{project.type}</span>
-                        </div>
-                        <h3 className="mb-4 text-3xl font-semibold tracking-[-0.04em]">
-                          {project.title}
-                        </h3>
-                        <p className="max-w-sm text-[15px] leading-7 text-black/55">
-                          {project.summary}
-                        </p>
-                        <ul
-                          aria-label={`${project.title} 기술`}
-                          className="mt-6 flex list-none flex-wrap gap-2 p-0"
-                        >
-                          {project.technologies
-                            .slice(0, 4)
-                            .map((technology) => (
-                              <li
-                                className="rounded-full border border-black/10 px-3 py-1.5 font-mono text-[10px] text-black/55"
-                                key={technology}
-                              >
-                                {technology}
-                              </li>
-                            ))}
-                        </ul>
+                  <article className="group grid gap-8 border-t border-black/15 py-10 lg:grid-cols-[0.8fr_1.5fr] lg:grid-rows-[1fr_auto] lg:gap-x-16 lg:gap-y-8 lg:py-14">
+                    <div>
+                      <div className="mb-7 flex items-center justify-between text-[11px] font-medium text-black/45">
+                        <span>
+                          {String(index + 1).padStart(2, "0")} /{" "}
+                          {project.focus}
+                        </span>
+                        <span>{project.type}</span>
                       </div>
-                      <a
-                        aria-label={`${project.title} 서비스 방문하기`}
-                        className="mt-8 flex w-fit items-center gap-2 border-b border-black pb-1 text-xs font-semibold"
-                        href={project.links.website}
-                        rel="noreferrer"
-                        target="_blank"
+                      <h3 className="mb-3 text-3xl font-semibold tracking-[-0.04em]">
+                        {project.title}
+                      </h3>
+                      <p className="max-w-sm text-[15px] leading-7 text-black/55">
+                        {project.summary}
+                      </p>
+                      <ul
+                        aria-label={`${project.title} 기술`}
+                        className="mt-3 flex list-none flex-wrap gap-2 p-0"
                       >
-                        서비스 방문하기 <ArrowUpRight />
-                      </a>
+                        {project.technologies.slice(0, 4).map((technology) => (
+                          <li
+                            className="rounded-full border border-black/10 px-3 py-1.5 font-mono text-[10px] text-black/55"
+                            key={technology}
+                          >
+                            {technology}
+                          </li>
+                        ))}
+                      </ul>
                     </div>
                     <Link
                       aria-label={`${project.title} 프로젝트 보기`}
-                      className="transition-transform duration-500 group-hover:-translate-y-1"
+                      className="transition-transform duration-500 group-hover:-translate-y-1 lg:col-start-2 lg:row-span-2 lg:row-start-1"
                       to={`/projects/${project.slug}`}
                     >
                       <ProjectVisual
@@ -140,6 +127,15 @@ export default function Home() {
                         src={project.image.src}
                       />
                     </Link>
+                    <a
+                      aria-label={`${project.title} 서비스 방문하기`}
+                      className="flex w-fit items-center gap-2 border-b border-black pb-1 text-xs font-semibold lg:col-start-1 lg:row-start-2 lg:self-end"
+                      href={project.links.website}
+                      rel="noreferrer"
+                      target="_blank"
+                    >
+                      서비스 방문하기 <ArrowUpRight />
+                    </a>
                   </article>
                 </li>
               ))}
