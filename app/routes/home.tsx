@@ -85,25 +85,22 @@ export default function Home() {
               </p>
             </header>
 
-            <ol
-              aria-labelledby="projects-title"
-              className="m-0 grid list-none grid-cols-2 gap-x-4 p-0 sm:gap-x-8 lg:block"
-            >
+            <ol aria-labelledby="projects-title" className="m-0 list-none p-0">
               {projects.map((project, index) => (
-                <li className="h-full" key={project.slug}>
-                  <article className="group grid h-full grid-rows-[1fr_auto_auto] gap-5 border-t border-black/15 py-8 sm:gap-7 sm:py-10 lg:grid-cols-[0.8fr_1.5fr] lg:grid-rows-[1fr_auto] lg:gap-x-16 lg:gap-y-8 lg:py-14">
+                <li key={project.slug}>
+                  <article className="group grid gap-8 border-t border-black/15 py-10 lg:grid-cols-[0.8fr_1.5fr] lg:grid-rows-[1fr_auto] lg:gap-x-16 lg:gap-y-8 lg:py-14">
                     <div>
-                      <div className="mb-5 flex flex-col items-start gap-1 text-[10px] font-medium text-black/45 sm:mb-7 sm:flex-row sm:items-center sm:justify-between sm:text-[11px]">
+                      <div className="mb-7 flex items-center justify-between text-[11px] font-medium text-black/45">
                         <span>
                           {String(index + 1).padStart(2, "0")} /{" "}
                           {project.focus}
                         </span>
                         <span>{project.type}</span>
                       </div>
-                      <h3 className="mb-3 text-xl font-semibold tracking-[-0.04em] sm:text-2xl lg:text-3xl">
+                      <h3 className="mb-3 text-3xl font-semibold tracking-[-0.04em]">
                         {project.title}
                       </h3>
-                      <p className="max-w-sm text-[13px] leading-6 text-black/55 sm:text-sm lg:text-[15px] lg:leading-7">
+                      <p className="max-w-sm text-[15px] leading-7 text-black/55">
                         {project.summary}
                       </p>
                       <ul
@@ -112,7 +109,7 @@ export default function Home() {
                       >
                         {project.technologies.slice(0, 4).map((technology) => (
                           <li
-                            className="rounded-full border border-black/10 px-2.5 py-1 font-mono text-[9px] text-black/55 sm:px-3 sm:py-1.5 sm:text-[10px]"
+                            className="rounded-full border border-black/10 px-3 py-1.5 font-mono text-[10px] text-black/55"
                             key={technology}
                           >
                             {technology}

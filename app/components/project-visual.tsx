@@ -12,14 +12,12 @@ const visualBackgrounds: Record<string, string> = {
 
 export function ProjectVisual({ alt, large = false, src }: ProjectVisualProps) {
   const isPortrait = src.includes("sopum-map");
-  const size = large
-    ? "h-[430px] p-7 sm:h-[620px] sm:p-11"
-    : "h-[200px] p-4 sm:h-[300px] sm:p-7 lg:h-[430px] lg:p-11";
+  const height = large ? "h-[430px] sm:h-[620px]" : "h-[340px] sm:h-[430px]";
   const background = visualBackgrounds[src] ?? "bg-[#e7eefc]";
 
   return (
     <figure
-      className={`relative grid place-items-center overflow-hidden rounded-[20px] ${background} ${size}`}
+      className={`relative grid place-items-center overflow-hidden rounded-[20px] p-7 sm:p-11 ${background} ${height}`}
     >
       <div className="absolute -right-12 -top-12 h-52 w-52 rounded-full bg-[#8eb1ff]/40 blur-3xl" />
       <img
