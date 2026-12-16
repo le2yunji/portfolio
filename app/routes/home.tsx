@@ -43,13 +43,16 @@ export default function Home() {
             탄탄한 책임감으로 서비스 성장에 기여하는 프론트엔드 개발자
           </p>
           <h1
-            className="max-w-[980px] text-[36px] font-semibold leading-[calc(0.98em+2px)] tracking-[-0.06em] sm:text-[clamp(2.75rem,7vw,6.25rem)]"
+            className="max-w-[980px] text-[clamp(20px,6.25vw,36px)] font-semibold leading-[calc(0.98em+2px)] tracking-[-0.06em] sm:text-[clamp(2.75rem,6vw,4.5rem)]"
             id="hero-title"
           >
-            어떻게 만들지 고민할 때,
-            <br />
-            <span className="text-[#2563eb]">왜 만드는지도</span> 함께
-            생각합니다.
+            <span className="block whitespace-nowrap">
+              어떻게 만들지 고민할 때,
+            </span>
+            <span className="block whitespace-nowrap">
+              <span className="text-[#2563eb]">왜 만드는지도</span> 함께
+              생각합니다.
+            </span>
           </h1>
           <div className="mt-12 flex flex-col justify-between gap-9 border-t border-black/15 pt-7 sm:flex-row sm:items-end">
             <p className="max-w-[620px] text-[17px] leading-[1.75] tracking-[-0.025em] text-black/60 sm:text-lg">
