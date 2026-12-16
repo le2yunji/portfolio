@@ -29,7 +29,10 @@ describe("projects", () => {
   });
 
   it("finds a project by slug", () => {
-    expect(getProjectBySlug("sopum-map")?.title).toBe("소품지도");
+    const project = getProjectBySlug("sopum-map");
+
+    expect(project?.title).toBe("소품지도");
+    expect(project?.technologies).toContain("Node.js");
   });
 
   it("identifies the graduation team project correctly", () => {

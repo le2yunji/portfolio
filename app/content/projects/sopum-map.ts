@@ -9,7 +9,7 @@ export const sopumMap = {
   focus: "제품 전체 소유와 배포",
   type: "개인 프로젝트",
   role: "프론트엔드 · 백엔드 · 배포",
-  technologies: ["Next.js", "TypeScript", "Express", "MongoDB", "AWS"],
+  technologies: ["Next.js", "TypeScript", "Node.js", "MongoDB", "AWS"],
   image: {
     src: "/images/projects/sopum-map.png",
     alt: "소품지도 서비스의 소품샵 예시 이미지",

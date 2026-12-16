@@ -46,14 +46,17 @@ export default function Home() {
             className="max-w-[980px] text-[36px] font-semibold leading-[calc(0.98em+2px)] tracking-[-0.06em] sm:text-[clamp(2.75rem,7vw,6.25rem)]"
             id="hero-title"
           >
-            아이디어를 제품으로,
+            어떻게 만들지 고민할 때,
             <br />
-            <span className="text-[#2563eb]">배포까지 주도</span>합니다.
+            <span className="text-[#2563eb]">왜 만드는지도</span> 함께
+            생각합니다.
           </h1>
           <div className="mt-12 flex flex-col justify-between gap-9 border-t border-black/15 pt-7 sm:flex-row sm:items-end">
             <p className="max-w-[620px] text-[17px] leading-[1.75] tracking-[-0.025em] text-black/60 sm:text-lg">
-              안녕하세요, 이윤지입니다. 프론트엔드부터 API, 테스트, 배포까지
-              제품의 전체 흐름을 이해하고 구현합니다.
+              안녕하세요. 이윤지입니다. 기획부터 디자인, 개발까지 다양한 경험을
+              바탕으로
+              <br className="hidden sm:block" /> 서비스의 목적과 비즈니스의 맥락을
+              이해하며 개발하고자 합니다.
             </p>
             <a
               className="w-fit rounded-full bg-[#171816] px-5 py-3 text-xs font-semibold text-white transition-transform hover:-translate-y-0.5"
